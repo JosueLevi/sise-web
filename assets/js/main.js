@@ -750,8 +750,10 @@
 
     const waBtn  = $('#abrirWa');
     const waMenu = $('#waMenu');
-    if (waBtn && waMenu && FLOTANTES.whatsapp) {
-      const wa = FLOTANTES.whatsapp;
+    // Una pagina puede pedir su propio WhatsApp (data-wa en el body)
+    const waPagina = FLOTANTES.whatsappPagina && FLOTANTES.whatsappPagina[document.body.dataset.wa];
+    if (waBtn && waMenu && (waPagina || FLOTANTES.whatsapp)) {
+      const wa = waPagina || FLOTANTES.whatsapp;
       waMenu.innerHTML = (wa.opciones || []).map((o) => {
         /* Manda el enlace corto de wa.link si lo hay; si no, se arma el
            de siempre con el numero y el mensaje. */
@@ -2730,7 +2732,11 @@
       });
       if (activo === marcado) return;
       marcado = activo;
-      enlaces.forEach((a, i) => a.classList.toggle('is-on', i === activo));
+      enlaces.forEach((a, i) => {
+        a.classList.toggle('is-on', i === activo);
+        if (i === activo) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
       const on = enlaces[activo];
       if (carrilNav.scrollWidth > carrilNav.clientWidth) {
         carrilNav.scrollTo({ left: on.offsetLeft - 16, behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -2754,6 +2760,148 @@
       verMapa.textContent = on ? 'Ocultar mapa' : 'Ver mapa';
     });
   }
+
+  /* Empleabilidad: la ruta en rueda. Al verse da una vuelta sola (5 s por
+     paso) y se para al volver al 01: en bucle distraia de leer los
+     textos. Pasar por encima muestra un paso sin cortar la vuelta; tocar,
+     usar las flechas (movil) o llegar con el teclado la deja quieta. Gira en sentido contrario al
+     reloj: los pasos 1-4 quedan a la izquierda. */
+  const rueda = $('.emp-rueda');
+  if (rueda) {
+    const segs = $$('.emp-rueda-seg', rueda);
+    const pasos = $$('.emp-rueda-paso', rueda);
+    const numero = $('.emp-rueda-centro-n', rueda);
+    const N = pasos.length, DUR = 5000;
+    // En movil el cambio automatico ocultaba la descripcion que se estaba leyendo.
+    let actual = 0, auto = !reduceMotion && !matchMedia('(max-width:900px)').matches, inicio = 0, visible = false, encima = false;
+
+    const ir = (i) => {
+      actual = (i + N) % N;
+      [segs, pasos].forEach((grupo) => grupo.forEach((el, k) => el.classList.toggle('is-on', k === actual)));
+      numero.textContent = String(actual + 1).padStart(2, '0');
+      pasos.forEach((paso, k) => {
+        if (k === actual) paso.setAttribute('aria-current', 'step');
+        else paso.removeAttribute('aria-current');
+      });
+      inicio = performance.now();
+    };
+    const parar = () => { auto = false; };
+
+    [segs, pasos].forEach((grupo) => grupo.forEach((el, k) => {
+      el.addEventListener('mouseenter', () => ir(k));
+      el.addEventListener('click', () => { parar(); ir(k); });
+    }));
+    pasos.forEach((li, k) => {
+      li.addEventListener('focusin', () => { if (actual !== k || auto) { parar(); ir(k); } });
+      li.addEventListener('keydown', (e) => {
+        const dir = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (dir) { e.preventDefault(); pasos[(k + dir + N) % N].focus(); }
+        if (e.target === li && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault(); parar(); ir(k);
+        }
+      });
+    });
+    $$('.emp-rueda-nav button', rueda).forEach((b) => b.addEventListener('click', () => {
+      parar(); ir(actual + Number(b.dataset.dir));
+    }));
+    rueda.addEventListener('mouseenter', () => { encima = true; });
+    rueda.addEventListener('mouseleave', () => { encima = false; inicio = performance.now(); });
+
+    if (!reduceMotion) rueda.classList.add('js');
+    ir(0);
+    new IntersectionObserver((es) => {
+      visible = es[0].isIntersecting;
+      if (visible && !rueda.classList.contains('is-dentro')) {
+        rueda.classList.add('is-dentro');
+        // Tras la entrada escalonada los cambios de paso ya no esperan
+        setTimeout(() => rueda.classList.add('is-listo'), 1100);
+      }
+      if (visible) inicio = performance.now() + 600;
+    }, { threshold: 0.35 }).observe(rueda);
+
+    const latido = (ahora) => {
+      if (!auto) return;
+      if (visible && !encima && ahora - inicio >= DUR) {
+        if (actual === N - 1) { ir(0); parar(); return; }
+        ir(actual + 1);
+      }
+      requestAnimationFrame(latido);
+    };
+    if (auto) requestAnimationFrame(latido);
+  }
+
+  /* Empleabilidad: los controles del carril complementan el gesto tactil.
+     Se mide el desplazamiento real para que tambien sigan al dedo y al
+     teclado; el ultimo extremo cuenta aunque la tarjeta no pueda alinearse. */
+  $$('[data-emp-carril]').forEach((nav) => {
+    const rail = document.getElementById(nav.dataset.empCarril);
+    if (!rail) return;
+    const tarjetas = Array.from(rail.children);
+    const botones = $$('button', nav);
+    const estado = $('.emp-carril-pos', nav);
+    const paso = () => tarjetas.length > 1 ? tarjetas[1].offsetLeft - tarjetas[0].offsetLeft : 1;
+    let cuadro = 0;
+    const marca = () => {
+      const final = Math.max(0, rail.scrollWidth - rail.clientWidth);
+      const ultima = final > 2 && rail.scrollLeft >= final - 2;
+      const actual = ultima ? tarjetas.length : Math.min(tarjetas.length, Math.round(rail.scrollLeft / paso()) + 1);
+      botones[0].disabled = rail.scrollLeft <= 2;
+      botones[1].disabled = rail.scrollLeft >= final - 2;
+      const texto = `${actual} de ${tarjetas.length}`;
+      if (estado.textContent !== texto) estado.textContent = texto;
+    };
+    const mover = (dir) => rail.scrollBy({left: paso() * dir, behavior: reduceMotion ? 'auto' : 'smooth'});
+    botones.forEach((boton) => boton.addEventListener('click', () => mover(Number(boton.dataset.dir))));
+    rail.addEventListener('keydown', (e) => {
+      if (e.target !== rail || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault(); mover(e.key === 'ArrowRight' ? 1 : -1);
+    });
+    rail.addEventListener('scroll', () => {
+      cancelAnimationFrame(cuadro); cuadro = requestAnimationFrame(marca);
+    }, {passive: true});
+    nav.hidden = false;
+    new ResizeObserver(marca).observe(rail);
+    requestAnimationFrame(marca);
+  });
+
+  /* Empleabilidad: ventanas de empresas y de certificado. Son <dialog>
+     nativos (Escape y foco los resuelve el navegador). En la maqueta no
+     envian nada: validan y muestran la confirmacion. */
+  $$('[data-emp-dialogo]').forEach((btn) => btn.addEventListener('click', () => {
+    const dlg = document.getElementById(btn.dataset.empDialogo);
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    const form = $('form', dlg);
+    form.reset();
+    $('.emp-dlg-paso', dlg).hidden = false;
+    $('.emp-dlg-ok', dlg).hidden = true;
+    $('.emp-dlg-error', dlg).hidden = true;
+    const motivo = $('[name="motivo"]', dlg);
+    if (motivo && motivo.tagName === 'SELECT' && btn.dataset.motivo) motivo.value = btn.dataset.motivo;
+    if (motivo) motivo.dispatchEvent(new Event('change'));
+    dlg.showModal();
+  }));
+  $$('.emp-dlg').forEach((dlg) => {
+    const form = $('form', dlg);
+    // Campos que solo aplican a una opcion (los de la vacante)
+    const motivo = $('select[name="motivo"]', dlg);
+    if (motivo) motivo.addEventListener('change', () => {
+      $$('[data-solo]', dlg).forEach((c) => { c.hidden = c.dataset.solo !== motivo.value; });
+    });
+    $$('[data-emp-cerrar]', dlg).forEach((b) => b.addEventListener('click', () => dlg.close()));
+    // Clic en el fondo (fuera de la caja) cierra
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const campos = $$('[required]', form).filter((c) => !c.closest('[hidden]'));
+      const malos = campos.filter((c) => !c.checkValidity());
+      campos.forEach((c) => c.classList.toggle('is-error', malos.includes(c)));
+      $('.emp-dlg-error', dlg).hidden = !malos.length;
+      if (malos.length) { malos[0].focus(); return; }
+      $('.emp-dlg-paso', dlg).hidden = true;
+      $('.emp-dlg-ok', dlg).hidden = false;
+      $('.emp-dlg-ok .btn', dlg).focus();
+    });
+  });
 
   /* Todos los videos con portada de la ficha: el de la carrera y el del
      testimonio comparten marcado y reproductor. */

@@ -17,3 +17,6 @@ Desktop.ini
 
 # Nada de node por ahora: el sitio es estático y no tiene build
 node_modules/
+
+# Material de referencia que nos pasan (no se publica)
+assets/referencia/

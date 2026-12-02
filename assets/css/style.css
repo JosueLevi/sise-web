@@ -67,9 +67,9 @@
      texto sobre el gris de pagina). Por eso tiene tres papeles:
        --red      superficies grandes, titulares, iconos y adornos
        --red-600  fondo de botones y chips con letra blanca (4,95:1)
-       --red-700  hover, y el texto rojo pequeno que hay que poder leer
+       --red-700  texto rojo pequeno que hay que poder leer
                   si o si: migas, etiquetas y avisos del formulario
-                  (5,3-6,4:1). En reposo, lo demas va en --red. */
+                  (5,3-6,4:1). El hover usa el primario --red. */
   --red:#FF0E49;
   --red-600:#E00040;
   --red-700:#C00036;
@@ -184,7 +184,7 @@ html{scrollbar-color:var(--red) var(--gris-100)}
 html::-webkit-scrollbar{width:12px}
 html::-webkit-scrollbar-track{background:var(--gris-100)}
 html::-webkit-scrollbar-thumb{background:var(--red);border-radius:99px;border:3px solid var(--gris-100)}
-html::-webkit-scrollbar-thumb:hover{background:var(--red-600)}
+html::-webkit-scrollbar-thumb:hover{background:var(--red)}
 @keyframes pageIn{from{opacity:0}to{opacity:1}}
 @keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
@@ -250,11 +250,11 @@ p{margin:0}
 }
 .btn-pill{border-radius:999px}
 .btn-primary{background:var(--red-600);color:#fff;box-shadow:0 10px 26px rgba(255,14,73,.32)}
-.btn-primary:hover{background:var(--red-700);transform:translateY(-2px);box-shadow:0 14px 32px rgba(255,14,73,.42)}
+.btn-primary:hover{background:var(--red);transform:translateY(-2px);box-shadow:0 14px 32px rgba(255,14,73,.42)}
 /* Fantasma: solo perfil y letra, sin relleno. Para acciones de apoyo
    que no deben competir con el boton de accion principal. */
 .btn-ghost{border:1.5px solid var(--red);color:var(--red);background:transparent}
-.btn-ghost:hover{background:var(--red-600);color:#fff;transform:translateY(-2px)}
+.btn-ghost:hover{background:var(--red);color:#fff;transform:translateY(-2px)}
 /* Los botones de apoyo que van sobre una foto: vidrio oscuro con letra
    blanca. Es el mismo trato en el banner del inicio, en el del catalogo
    y en el cierre. */
@@ -265,7 +265,7 @@ p{margin:0}
   background:rgba(255,255,255,.14);
   -webkit-backdrop-filter:var(--vidrio-blur);backdrop-filter:var(--vidrio-blur);
 }
-.btn-outline-light:hover{background:var(--red-600);border-color:var(--red-600)}
+.btn-outline-light:hover{background:var(--red);border-color:var(--red)}
 .btn-block{width:100%}
 .ico-arrow{width:18px;height:18px;flex:none;transition:transform .25s var(--ease)}
 .btn:hover .ico-arrow{transform:translate(3px,-3px)}
@@ -418,7 +418,7 @@ p{margin:0}
 .drop a.is-cta{
   margin-top:6px;background:var(--red-600);color:#fff;font-weight:600;text-align:center;
 }
-.drop a.is-cta:hover{background:var(--red-600);padding-left:14px}
+.drop a.is-cta:hover{background:var(--red);padding-left:14px}
 
 /* ---- Panel de carreras por áreas ----
    A diferencia del resto de desplegables, este va en claro: panel
@@ -604,7 +604,7 @@ p{margin:0}
   text-wrap:pretty;
   transition:color .2s var(--ease),transform .2s var(--ease);
 }
-.sm-col a:hover,.sm-col a:focus-visible{color:var(--red-700);transform:translateX(3px)}
+.sm-col a:hover,.sm-col a:focus-visible{color:var(--red);transform:translateX(3px)}
 /* Separa la oferta académica del resto de páginas del sitio */
 .sm-col a.has-sep{margin-top:12px;padding-top:15px;border-top:1px solid var(--line)}
 /* Donde estas ahora: negrita y una linea roja debajo. En rojo entero
@@ -628,7 +628,7 @@ p{margin:0}
   background:#fff;color:var(--body);font-size:12.5px;white-space:nowrap;
   transition:border-color .2s var(--ease),color .2s var(--ease);
 }
-.sm-areas a:hover{border-color:var(--red);color:var(--red-700);transform:none}
+.sm-areas a:hover{border-color:var(--red);color:var(--red);transform:none}
 
 /* ---- Columna derecha: admisión primero, soporte después ---- */
 .sm-side{align-self:start;display:grid;gap:14px}
@@ -642,7 +642,7 @@ p{margin:0}
   width:100%;justify-content:center;gap:9px;padding:11px 16px;font-size:14px;
   background:#fff;color:var(--red);
 }
-.sm-cta-btn:hover{background:#272423;color:#fff;transform:translateY(-2px)}
+.sm-cta-btn:hover{background:var(--red);color:#fff;transform:translateY(-2px)}
 .sm-fl{display:block;width:20px;height:20px;flex:none;transition:transform .25s var(--ease)}
 .sm-fl svg{width:100%;height:100%;display:block}
 .sm-cta-btn:hover .sm-fl{transform:translateX(3px)}
@@ -676,7 +676,7 @@ p{margin:0}
 .sm-via-txt b{font-weight:700;color:var(--ink);font-size:14px}
 .sm-via-txt span{font-size:13px;color:var(--body)}
 .sm-via-ico svg{width:100%;height:100%;display:block}
-.sm-via:hover{color:var(--red-700)}
+.sm-via:hover{color:var(--red)}
 .sm-social{display:flex;gap:10px}
 .sm-social a{
   width:36px;height:36px;border-radius:50%;display:grid;place-content:center;
@@ -684,7 +684,7 @@ p{margin:0}
   transition:transform .22s var(--ease),background .22s var(--ease);
 }
 .sm-social svg{width:17px;height:17px;display:block}
-.sm-social a:hover{transform:translateY(-3px);background:var(--red-600)}
+.sm-social a:hover{transform:translateY(-3px);background:var(--red)}
 
 /* ---- Entrada escalonada ---- */
 .site-menu.is-open .sm-col,
@@ -1008,7 +1008,7 @@ body.form-abierto .lead-card .field .sel-list{
   transition:all .22s var(--ease);
 }
 .mod-opt svg{width:21px;height:21px;flex:none}
-.mod-opt:hover{border-color:#F6B9C9;color:var(--red-700)}
+.mod-opt:hover{border-color:#F6B9C9;color:var(--red)}
 .mod-opt.is-on{background:#FBDCE4;border-color:#FBDCE4;color:var(--red-700);font-weight:600}
 
 /* En el formulario la modalidad es un control segmentado: una sola
@@ -1031,7 +1031,7 @@ body.form-abierto .lead-card .field .sel-list{
   padding:10px 12px;border:0;background:transparent;color:var(--ink-2);
   transition:color .2s var(--ease);
 }
-.lead-form .mod-opt:hover{color:var(--red-700)}
+.lead-form .mod-opt:hover{color:var(--red)}
 .lead-form .mod-opt.is-on{background:transparent;color:var(--red-700);font-weight:600}
 .lead-form .mod-opt:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.lead-form .mod-switch::before{transition:none}}
@@ -1187,7 +1187,7 @@ body.form-abierto .lead-card .field .sel-list{
 .check input:checked + .box::after{opacity:1;transform:rotate(45deg) scale(1)}
 .check input:focus-visible + .box{outline:3px solid var(--red);outline-offset:2px}
 .check a{color:inherit;font-weight:700}
-.check a:hover{color:var(--red-700)}
+.check a:hover{color:var(--red)}
 .check-just .txt{text-align:justify}
 .check.has-error .box{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,14,73,.22)}
 
@@ -1200,7 +1200,7 @@ body.form-abierto .lead-card .field .sel-list{
   transition:transform .2s var(--ease),background .2s var(--ease),box-shadow .2s var(--ease);
 }
 .submit-btn [data-ico]{width:24px;height:24px;flex:none;transition:transform .25s var(--ease)}
-.submit-btn:hover{background:var(--red-700);transform:translateY(-2px);box-shadow:0 10px 22px rgba(255,14,73,.3)}
+.submit-btn:hover{background:var(--red);transform:translateY(-2px);box-shadow:0 10px 22px rgba(255,14,73,.3)}
 
 .submit-btn:hover [data-ico]{transform:translateX(4px)}
 
@@ -1456,7 +1456,7 @@ body.form-abierto .lead-card .field .sel-list{
   display:flex;align-items:center;gap:9px;justify-content:center;
   margin-bottom:16px;font-size:14px;color:var(--muted);
 }
-.crumb a{color:var(--red-700);font-weight:600}
+.crumb a{color:var(--red);font-weight:600}
 .crumb a:hover{text-decoration:underline}
 .crumb span:last-child{color:var(--body)}
 
@@ -1664,7 +1664,7 @@ body.form-abierto .lead-card .field .sel-list{
   border:1.5px solid var(--line);color:var(--body);background:#fff;
   transition:all .22s var(--ease);
 }
-.chip:hover{border-color:var(--red-700);color:var(--red-700)}
+.chip:hover{border-color:var(--red);color:var(--red)}
 .chip.is-active{background:var(--red-600);border-color:var(--red-600);color:#fff;box-shadow:0 8px 20px rgba(255,14,73,.28)}
 
 /* Con las 8 categorias llenas la fila se parte en dos en pantallas
@@ -1784,7 +1784,7 @@ body.form-abierto .lead-card .field .sel-list{
 
 .cc-body{padding:22px 0 0;display:flex;flex-direction:column;flex:1}
 .cc-name{font-size:18px;font-weight:600;color:var(--ink);line-height:1.2;min-width:0}
-.career-card:hover .cc-name{color:var(--red-700)}
+.career-card:hover .cc-name{color:var(--red)}
 .cc-desc{
   margin-top:9px;font-size:12px;color:var(--body);line-height:1.5;flex:1;
   /* Nunca mas de dos lineas: si una carrera trae un texto largo
@@ -2065,21 +2065,17 @@ body.form-abierto .lead-card .field .sel-list{
    numero), asi que el numero crece un poco. Numero entero en indigo,
    "+" incluido (8,1:1 sobre blanco): se probo el "+" y el "anos" en rojo
    y el rojo caia desigual; en rojo entero gritaba y competia con los
-   botones (3,9:1), y en amarillo no se leia (1,4:1). Debajo, una rayita
-   roja igual en las cuatro, el mismo recurso que la raya de los
-   titulos: indigo y rojo, los dos colores de la marca. */
+   botones (3,9:1), y en amarillo no se leia (1,4:1). Llevaba debajo una
+   rayita roja, como la de los titulos; se quito a peticion junto con
+   la de los titulos, en todas las paginas. */
 .pil-num{
   font-family:'Barlow Condensed',sans-serif;font-weight:800;
   font-size:clamp(34px,3.5vw,48px);line-height:1;letter-spacing:.01em;color:var(--indigo);
   white-space:nowrap;
 }
-.pil-num::after{
-  content:'';display:block;width:28px;height:3px;border-radius:3px;
-  background:var(--red);margin:12px auto 0;
-}
 /* La unidad de "40 anos" mas chica: el protagonista es el 40 */
 .pil-unidad{font-size:.62em;font-weight:700;letter-spacing:.02em}
-.pil-dato{margin-top:6px;font-size:14px;color:var(--body);line-height:1.3}
+.pil-dato{margin-top:10px;font-size:14px;color:var(--body);line-height:1.3}
 
 
 @media (max-width:900px){
@@ -2263,7 +2259,7 @@ body.form-abierto .lead-card .field .sel-list{
 .pq-now-count::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:1px;height:13px;background:rgba(255,255,255,.34)}
 .pq-now-desc{margin-top:8px;font-size:14px;line-height:1.5;color:var(--blanco-2);max-width:440px}
 .pq-cta{margin-top:16px;background:var(--red-600);color:#fff;box-shadow:0 12px 28px rgba(255,14,73,.3)}
-.pq-cta:hover{background:#fff;color:var(--red-700)}
+.pq-cta:hover{background:#fff;color:var(--red)}
 .pq-cta .ico-arrow{transition:transform .25s var(--ease)}
 .pq-cta:hover .ico-arrow{transform:translate(3px,-3px)}
 
@@ -2772,7 +2768,7 @@ body.form-abierto .lead-card .field .sel-list{
 
 .news-body{padding:22px 6px 0;display:flex;flex-direction:column;flex:1}
 .news-title{font-size:18px;font-weight:600;color:var(--ink);line-height:1.2}
-.news-card:hover .news-title{color:var(--red-700)}
+.news-card:hover .news-title{color:var(--red)}
 .news-excerpt{margin-top:9px;font-size:12px;color:var(--body);line-height:1.5;flex:1}
 .news-tag{
   margin-top:22px;align-self:flex-start;font-size:12px;font-weight:500;
@@ -3134,7 +3130,7 @@ body.form-abierto .lead-card .field .sel-list{
 /* Hamburguesa: la caja en rojo y las rayas en blanco. Con las dos en
    rojo se perdian sobre el propio boton. */
 .pagina-catalogo .burger{background:var(--red);color:#fff}
-.pagina-catalogo .burger:hover{background:var(--red-700)}
+.pagina-catalogo .burger:hover{background:var(--red)}
 /* El icono hereda currentColor; pintarle el fondo lo tapaba con un
    cuadro blanco. */
 .pagina-catalogo .burger{color:#fff}
@@ -3148,7 +3144,7 @@ body.form-abierto .lead-card .field .sel-list{
 /* La cabecera es clara y fija: el contenido que pasa por debajo tiene
    que empezar mas abajo o se lee a traves del vidrio. */
 .pagina-catalogo .tienda{padding-top:clamp(40px,5vw,72px)}
-.pagina-catalogo .btn-empleo:hover{background:var(--red-700);border-color:var(--red-700)}
+.pagina-catalogo .btn-empleo:hover{background:var(--red);border-color:var(--red)}
 
 
 
@@ -3286,7 +3282,7 @@ body.form-abierto .lead-card .field .sel-list{
 }
 .carrito-quita{width:30px;height:30px;flex:none;border-radius:8px;display:grid;place-content:center;color:var(--muted);cursor:pointer}
 .carrito-quita svg{width:16px;height:16px}
-.carrito-quita:hover{background:#fff;color:var(--red-700)}
+.carrito-quita:hover{background:#fff;color:var(--red)}
 .carrito-vacio{font-size:14px;color:var(--muted);padding:8px 2px}
 .carrito-pie{padding:16px 22px 22px;border-top:1px solid var(--gris-100)}
 .carrito-pie:empty{display:none}
@@ -4596,7 +4592,7 @@ body.form-abierto .lead-card .field .sel-list{
 }
 .chv-play::after{animation-delay:1.4s}
 @keyframes chvPulso{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
-.car-hero-video:hover .chv-play{transform:scale(1.06);background:var(--red-600)}
+.car-hero-video:hover .chv-play{transform:scale(1.06);background:var(--red)}
 .chv-txt{display:flex;flex-direction:column;text-shadow:0 2px 10px rgba(0,0,0,.5)}
 .chv-txt small{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.85}
 .chv-txt b{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;line-height:1.05}
@@ -4696,7 +4692,7 @@ body.form-abierto .lead-card .field .sel-list{
 
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:14px;color:var(--muted);margin-bottom:26px}
 .crumb a{color:var(--body);font-weight:500;transition:color .2s var(--ease)}
-.crumb a:hover{color:var(--red-700)}
+.crumb a:hover{color:var(--red)}
 .crumb .crumb-now{color:var(--ink);font-weight:600}
 .crumb .sep{color:var(--gris-300)}
 
@@ -4718,12 +4714,12 @@ body.form-abierto .lead-card .field .sel-list{
    entradilla para que valga en cualquier pagina que lleve migas. */
 .crumb--ruta{justify-content:flex-start}
 .crumb--ruta a{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:500}
-.crumb--ruta a:hover{color:var(--red-700);text-decoration:none}
+.crumb--ruta a:hover{color:var(--red);text-decoration:none}
 /* Con "span" delante a proposito: la regla .crumb span:last-child de
    mas arriba tambien apunta aqui y, al llevar elemento ademas de clase,
    pesa mas que dos clases sueltas. Sin el, la pagina actual seguia
    saliendo gris. */
-.crumb--ruta span.crumb-now{color:var(--red-700);font-weight:600}
+.crumb--ruta span.crumb-now{color:var(--red);font-weight:600}
 .crumb-ico{width:16px;height:16px;flex:none;display:block}
 .crumb-ico svg{width:100%;height:100%;display:block}
 /* Titulo con raya roja debajo. Lo comparten la entradilla de las
@@ -4749,6 +4745,9 @@ body.form-abierto .lead-card .field .sel-list{
   .oferta-intro .section-title::after,
   .section-head--raya .section-title::after{transform:none;transition:none}
 }
+/* Mismo titulo sin la raya (empleabilidad): conserva el tamano y el
+   margen de --raya, solo quita el trazo */
+.section-head--sin-raya .section-title::after{display:none}
 .oferta-texto{
   /* 1.55 y no 1.62: con solo dos renglones, un interlineado holgado se
      lee como un hueco entre lineas en vez de como un parrafo. */
@@ -5676,7 +5675,7 @@ body.form-abierto .lead-card .field .sel-list{
 }
 
 /* El rotulo vuelve a ser una etiqueta pequeña, como estaba, y en el
-   rojo de marca: el oscuro se reserva para el hover. */
+   rojo de marca; el hover tambien usa el primario. */
 .cert-n{
   font-weight:700;text-transform:uppercase;
   /* Rojo oscuro: rotulo de 14px, con --red se quedaba en 3,9:1 sobre
@@ -5807,7 +5806,7 @@ body.form-abierto .lead-card .field .sel-list{
 /* En rojo de marca, no en gris translucido: es la accion principal de
    la pieza. */
 .egr-play svg circle{fill:var(--red)}
-.egr-play:hover svg circle{fill:var(--red-700)}
+.egr-play:hover svg circle{fill:var(--red)}
 
 @media (max-width:820px){
   .egr-comillas{width:30px;height:30px;margin-bottom:10px}
@@ -6003,4 +6002,485 @@ body:has(.site-header:not(.is-hidden)) .car-subnav{top:calc(var(--header-h) + 18
 @media (max-width:900px){
   .sedes--compacta.ver-mapa .sede-panel{grid-template-columns:1fr;max-width:560px}
   .why-tira{grid-template-columns:1fr 1fr;gap:22px 0}
+}
+
+/* ============================================================
+   EMPLEABILIDAD
+   ============================================================
+   Adaptada del borrador "web empleabilidad" (assets/referencia), con
+   los componentes del sitio: banner de las internas, tarjetas de papel,
+   tipografia Barlow e iconos Phosphor de trazo rojo. Prefijo emp-. */
+
+/* Foto del banner (hero-home, la que tuvo el inicio): la chica esta
+   casi al centro de la foto y el texto va a la izquierda, asi que con
+   "cover" se le montaba encima, y en pantallas anchas se le cortaba la
+   cabeza. Al 130% del ancho, anclada a la izquierda, ella cae siempre a
+   la derecha del texto (su borde queda en el 49% del ancho y el texto
+   acaba antes en cualquier pantalla de escritorio); el 20% vertical deja
+   la cara entera bajo la cabecera. */
+.emp-hero .car-hero-bg{background-size:130% auto;background-position:0 20%}
+/* Sin el velo de las internas, a peticion: la foto ya es oscura en la
+   zona del texto. */
+.emp-hero .car-hero-veil{display:none}
+/* En movil y tablet el banner es mas alto que ancho: "cover" por alto
+   deja margen a los lados, y al 15% ella queda en el borde derecho,
+   fuera del titulo. */
+@media (max-width:900px){
+  .emp-hero .car-hero-bg{background-size:cover;background-position:15% 20%}
+}
+/* La escala del titular deja clara la entrada a la pagina sin aumentar
+   el alto compartido por los banners de las internas. */
+/* El halo sostiene las letras rojas sobre los marcos de la foto
+   sin volver a oscurecer el banner entero. */
+.emp-hero .car-hero-title{font-size:clamp(26px,4.4vw,52px);max-width:600px;white-space:nowrap;line-height:.98;text-shadow:0 2px 6px rgba(7,8,12,.8),0 0 24px rgba(7,8,12,.55)}
+.emp-hero .car-hero-title em{display:inline}
+.emp-hero .car-hero-sub{max-width:46ch;font-size:18px;line-height:1.55}
+.emp-hero.car-hero--hub .car-hero-inner{padding-bottom:64px}
+/* Se conserva el acceso en vidrio a la bolsa de trabajo. */
+.emp-hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.emp-hero-btns .btn{min-height:48px;padding:12px 24px;font-size:16px}
+
+/* Las secciones blancas seguidas se separan con menos aire que el
+   general (96px): la pagina es larga y con 96 se hacia eterna. */
+.emp-sec{padding:clamp(56px,5.5vw,80px) 0}
+/* El contenido comparte fondo blanco; las fotos conservan su superficie. */
+.pagina-empleabilidad main > section:not(.emp-hero){background:var(--white)}
+.pagina-empleabilidad main > section[id],#bolsa-trabajo{scroll-margin-top:110px}
+.pagina-empleabilidad .section-head{margin-bottom:32px}
+.pagina-empleabilidad .section-head--centro .section-sub{max-width:68ch;margin-inline:auto;line-height:1.6}
+.pagina-empleabilidad .section-title{line-height:1.12}
+.pagina-empleabilidad main :is(a,button,summary,[tabindex="0"]):focus-visible{
+  outline:3px solid var(--indigo);outline-offset:5px;
+}
+
+/* El contacto flotante de esta pagina es WhatsApp de Empleabilidad;
+   la llamada a admision tapaba las tarjetas y llevaba a otro tramite. */
+.pagina-empleabilidad .floater-form{display:none}
+
+/* Los controles aparecen solo cuando las tarjetas forman un carril. */
+.emp-carril-nav,.emp-carril-nav[hidden]{display:none}
+.emp-carril-botones{display:flex;gap:8px}
+.emp-carril-botones button{min-height:44px;padding:10px 16px;border:1px solid var(--gris-300);border-radius:999px;background:var(--white);color:var(--ink-2);font:600 14px 'Barlow',sans-serif;cursor:pointer}
+.emp-carril-botones button:disabled{opacity:.4;cursor:default}
+.emp-carril-botones button:not(:disabled):hover{border-color:var(--red);color:var(--red)}
+.emp-carril-pos{font-size:14px;font-weight:600;color:var(--muted)}
+
+/* Icono suelto de las tarjetas: trazo rojo, sin baldosa */
+.emp-ico{display:block;flex:none;width:44px;height:44px;color:var(--red)}
+.emp-ico svg{width:100%;height:100%;display:block}
+
+/* Cabeceras de seccion centradas, a peticion, con la raya roja tambien
+   al centro. Sin tope de ancho para que la entradilla quepa en una
+   linea en escritorio; en pantallas estrechas parte como cualquier
+   parrafo. La de Contacto sigue a la izquierda: va en una columna junto
+   a las preguntas y centrada quedaria descolgada de su lista. */
+.section-head--centro{text-align:center;max-width:none;margin-inline:auto}
+.section-head--centro .section-title::after{margin-inline:auto;transform-origin:center}
+.section-head--centro .section-sub{max-width:none}
+
+/* ---------- Perfiles ----------
+   Antes pisaban el banner como tres tarjetas de icono; a peticion bajan
+   debajo de las cifras y llevan foto: la pagina era casi todo texto y
+   arriba, foto sobre foto, competian con la del banner. El banner vuelve
+   a su alto normal. Las fotos son PROVISIONALES, prestadas de otras
+   secciones (porque-sise-1, hub-escuela, pilar-talentos): cambiarlas
+   cuando haya propias de empleabilidad. Sin icono, a peticion: se probo
+   como sello blanco montado entre foto y texto y ninguna otra tarjeta
+   de la web lleva ese recurso; la foto ya dice de quien es. Enlace en
+   gris con solo la flecha en rojo: el rojo queda para boton y titular. */
+.emp-perfiles-sec{padding-top:26px;padding-bottom:clamp(24px,3vw,36px)}
+.emp-perfiles-head{margin-top:clamp(8px,1.5vw,20px)}
+.emp-perfiles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.emp-perfil{
+  display:flex;flex-direction:column;overflow:hidden;
+  border-radius:var(--r-lg);background:#fff;color:var(--ink);
+  box-shadow:var(--papel-sombra);
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+}
+.emp-perfil-foto{display:block;aspect-ratio:2/1;overflow:hidden;background:var(--white)}
+.emp-perfil-foto img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .7s var(--ease)}
+.emp-perfil-cuerpo{display:flex;flex-direction:column;gap:8px;padding:24px;flex:1}
+.emp-perfil-cuerpo b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;line-height:1.1;transition:color .3s var(--ease)}
+.emp-perfil-d{font-size:16px;line-height:1.5;color:var(--body)}
+.emp-perfil-ir{
+  display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px;
+  font-size:14px;font-weight:700;color:var(--ink-2);
+}
+@media (hover:hover) and (pointer:fine){
+  .emp-perfil:hover{transform:translateY(-4px);box-shadow:var(--papel-sombra-alta)}
+  .emp-perfil:hover .emp-perfil-foto img{scale:1.05}
+  .emp-perfil:hover b{color:var(--red)}
+}
+
+/* ---------- Servicios para estudiantes ---------- */
+.emp-serv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.emp-serv{
+  display:flex;flex-direction:column;align-items:flex-start;gap:10px;
+  padding:30px;border-radius:var(--r-lg);background:var(--white);
+  border:0;box-shadow:var(--papel-sombra);
+}
+.emp-serv-k{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo)}
+.emp-serv .emp-ico{margin:8px 0 6px}
+.emp-serv-t{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;line-height:1.12;color:var(--ink)}
+.emp-serv-d{font-size:16px;line-height:1.6;color:var(--body);flex:1}
+.emp-serv .btn{min-height:46px;margin-top:12px;padding:11px 20px;font-size:15px}
+.emp-serv .btn-ghost{color:var(--red-700);border-color:var(--red-700)}
+.emp-serv .btn-ghost:hover{background:var(--red);border-color:var(--red);color:#fff}
+/* La accion principal identifica la bolsa sin cambiar el fondo blanco. */
+.emp-serv--destacada{background:var(--white);box-shadow:var(--papel-sombra)}
+.emp-serv--destacada .emp-serv-k{color:var(--indigo)}
+.emp-serv--destacada .emp-ico{color:var(--red)}
+.emp-serv--destacada .emp-serv-t{color:var(--ink)}
+.emp-serv--destacada .emp-serv-d{color:var(--body)}
+.emp-checks{list-style:none;padding:0;margin:0 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;width:100%}
+.emp-checks li{position:relative;padding-left:18px;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.emp-checks li::before{
+  content:'';position:absolute;left:0;top:.3em;width:11px;height:6px;
+  border-left:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg);
+}
+/* Lo que aun no existe: se ve, pero no se puede pulsar */
+.emp-pendiente{
+  margin-top:6px;display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;
+  font-size:14px;font-weight:600;color:var(--body);background:var(--white);
+  border:1px solid var(--line);
+}
+
+/* ---------- Ruta ---------- */
+.emp-ruta-sec{background:var(--white)}
+/* La ruta es una rueda: ocho segmentos en sentido contrario al reloj
+   desde arriba, 1-4 a la izquierda y 5-8 a la derecha. Asi la columna
+   izquierda se lee 1-4 de arriba abajo, como se empieza a leer. El
+   paso activo se pinta de rojo y sale un poco hacia fuera.
+   Las columnas de texto tienen un minimo de 200px: sin el, la rueda se
+   quedaba con todo el ancho y los textos se partian en muchas lineas. */
+.emp-rueda{
+  position:relative;display:grid;align-items:center;
+  grid-template-columns:minmax(200px,1fr) minmax(320px,540px) minmax(200px,1fr);grid-template-rows:repeat(4,auto);
+  column-gap:clamp(32px,4vw,56px);row-gap:14px;
+}
+
+.emp-rueda-disco{grid-column:2;grid-row:1 / 5;position:relative;z-index:1}
+.emp-rueda-disco > svg{display:block;width:100%;height:auto;overflow:visible}
+.emp-rueda-seg{cursor:pointer;transform-origin:200px 200px;transition:translate .5s var(--ease),scale .6s var(--ease),opacity .6s var(--ease)}
+.emp-rueda-seg > path{
+  fill:#fff;stroke:#fff;stroke-width:10;stroke-linejoin:round;
+  filter:drop-shadow(0 6px 14px rgba(var(--negro-rgb),.07));
+  transition:fill .45s var(--ease),stroke .45s var(--ease);
+}
+.emp-rueda-ico{color:var(--ink);transition:color .45s var(--ease)}
+.emp-rueda-segn{
+  font:800 14px 'Barlow Condensed',sans-serif;letter-spacing:.04em;fill:var(--muted);
+  text-anchor:middle;dominant-baseline:central;transition:fill .45s var(--ease);
+}
+.emp-rueda-seg.is-on{translate:var(--dx) var(--dy)}
+.emp-rueda-seg.is-on > path{fill:var(--red);stroke:var(--red);filter:drop-shadow(0 10px 18px rgba(255,14,73,.3))}
+.emp-rueda-seg.is-on .emp-rueda-ico{color:#fff}
+.emp-rueda-seg.is-on .emp-rueda-segn{fill:#fff}
+/* Centro: numero del paso activo en rojo, sin aro alrededor. */
+.emp-rueda-centro{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.emp-rueda-centro-n{font:800 clamp(48px,5.2vw,76px)/1 'Barlow Condensed',sans-serif;color:var(--red)}
+
+/* La lista se reparte por la rejilla: 1-4 en la columna izquierda, de
+   arriba abajo, y 5-8 en la derecha, de abajo arriba (como en la rueda) */
+.emp-rueda-lista{display:contents;list-style:none}
+.emp-rueda-paso{position:relative;padding:10px 0;cursor:pointer;outline:0}
+.emp-rueda-paso:nth-child(-n+4){grid-column:1;text-align:right}
+.emp-rueda-paso:nth-child(n+5){grid-column:3}
+.emp-rueda-paso:nth-child(1),.emp-rueda-paso:nth-child(8){grid-row:1}
+.emp-rueda-paso:nth-child(2),.emp-rueda-paso:nth-child(7){grid-row:2}
+.emp-rueda-paso:nth-child(3),.emp-rueda-paso:nth-child(6){grid-row:3}
+.emp-rueda-paso:nth-child(4),.emp-rueda-paso:nth-child(5){grid-row:4}
+.emp-rueda-n{display:block;margin-bottom:4px;font:800 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;color:var(--muted);transition:color .3s var(--ease)}
+.emp-rueda-paso b{display:block;margin-bottom:4px;font:600 18px/1.25 'Barlow',sans-serif;color:var(--ink);transition:color .3s var(--ease)}
+.emp-rueda-txt{display:block;max-width:30ch;font-size:16px;line-height:1.45;color:var(--body)}
+.emp-rueda-paso:nth-child(-n+4) .emp-rueda-txt,.emp-rueda-paso:nth-child(-n+4) .emp-rueda-ir{margin-left:auto}
+.emp-rueda-paso.is-on .emp-rueda-n{color:var(--red)}
+.emp-rueda-paso.is-on b{color:var(--red)}
+.emp-rueda-paso:focus-visible{box-shadow:0 0 0 2px var(--red);border-radius:var(--r-md)}
+/* Los servicios disponibles mantienen un enlace separado de la seleccion
+   del paso: el teclado puede recorrer ambos sin activar una navegacion. */
+.emp-rueda-ir{display:flex;width:fit-content;align-items:center;gap:6px;margin-top:8px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.emp-rueda-ir:hover{text-decoration:underline;text-underline-offset:4px}
+/* Flechas anterior/siguiente: solo en movil, donde se ve un paso a la vez */
+.emp-rueda-nav{display:none}
+.emp-rueda-nav button{
+  display:grid;place-items:center;width:42px;height:42px;border-radius:50%;cursor:pointer;
+  border:1px solid var(--gris-300);background:#fff;color:var(--ink);
+}
+.emp-rueda-nav svg{width:18px;height:18px}
+/* Entrada: los segmentos aparecen en orden la primera vez que se ven */
+.emp-rueda.js:not(.is-dentro) .emp-rueda-seg{opacity:0;scale:.9;translate:0 0}
+.emp-rueda.js:not(.is-listo) .emp-rueda-seg{transition-delay:calc(var(--k,0) * 60ms)}
+@keyframes empRuedaEntra{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){
+  .emp-rueda-seg,.emp-rueda-seg > path,.emp-rueda-ico,.emp-rueda-segn{transition:none}
+  .emp-rueda .emp-rueda-paso.is-on .emp-rueda-txt,.emp-rueda .emp-rueda-paso.is-on .emp-rueda-ir{animation:none}
+}
+
+/* ---------- Clubes ---------- */
+.emp-clubes-sec{position:relative;overflow:hidden;background:var(--white);color:var(--ink);padding:clamp(66px,7vw,100px) 0}
+.emp-clubes-deco{
+  display:none;
+  position:absolute;right:-40px;top:40px;width:clamp(220px,26vw,380px);
+  color:rgba(255,255,255,.045);pointer-events:none;
+}
+.emp-clubes-deco svg{width:100%;height:auto;display:block}
+.emp-clubes-sec .shell{position:relative}
+.emp-clubes-sec .section-title{color:var(--ink)}
+.emp-clubes-sec .section-sub{color:var(--body)}
+.emp-beneficios{list-style:none;padding:0;margin:0 0 32px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.emp-beneficios li{
+  padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500;
+  color:var(--body);border:1px solid var(--line);
+}
+.emp-clubes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.emp-club{
+  display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 20px;border-radius:18px;
+  background:var(--white);border:1px solid var(--line);box-shadow:var(--papel-sombra);
+  transition:transform .4s var(--ease),background .4s var(--ease),border-color .4s var(--ease);
+}
+.emp-club .emp-ico{color:var(--red);width:40px;height:40px}
+.emp-club-t{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:25px;line-height:1.12;color:var(--ink)}
+.emp-club-d{font-size:16px;line-height:1.55;color:var(--body);flex:1}
+.emp-club-wa{
+  display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:44px;padding:10px 16px;border-radius:999px;
+  background:#fff;border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:600;
+  transition:background .25s var(--ease),color .25s var(--ease);
+}
+.emp-club-wa span{width:18px;height:18px;display:block;color:#25D366}
+.emp-club-wa span svg{width:100%;height:100%;display:block}
+.emp-club-wa:hover{background:var(--white);border-color:var(--red);color:var(--red)}
+@media (hover:hover) and (pointer:fine){
+  .emp-club:hover{transform:translateY(-4px);background:var(--white);border-color:var(--line);box-shadow:var(--papel-sombra-alta)}
+}
+
+/* ---------- Convenios ---------- */
+.emp-convenios{background:var(--white)}
+
+/* ---------- Para empresas ---------- */
+.emp-emp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.emp-emp{
+  display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:28px;border-radius:var(--r-lg);
+  background:var(--white);border:0;box-shadow:var(--papel-sombra);
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease);
+}
+.emp-emp-t{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;line-height:1.15;color:var(--ink)}
+.emp-emp-d{font-size:16px;line-height:1.55;color:var(--body);flex:1}
+.emp-emp-btn{
+  display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:0;border:0;background:none;cursor:pointer;
+  font:inherit;font-size:15px;font-weight:700;color:var(--indigo);text-align:left;min-height:44px;
+}
+/* Una accion principal y cuatro alternativas: se evita comprimir cinco
+   columnas de texto y todas conservan su boton original. */
+.emp-emp:first-child{grid-row:span 2;justify-content:center;padding:36px;background:var(--white)}
+.emp-emp:first-child .emp-ico{width:64px;height:64px;margin-bottom:16px}
+.emp-emp:first-child .emp-emp-t{font-size:36px}
+.emp-emp:first-child .emp-emp-d{flex:0}
+.emp-emp:first-child .emp-emp-btn{margin-top:18px;padding:12px 22px;border-radius:999px;background:var(--red-600);color:var(--white)}
+.emp-emp-btn:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.emp-emp:first-child .emp-emp-btn:hover{background:var(--red);color:var(--white)}
+@media (hover:hover) and (pointer:fine){
+  .emp-emp:hover{transform:translateY(-4px);border-color:rgba(var(--indigo-rgb),.28);box-shadow:var(--papel-sombra-alta)}
+}
+
+/* ---------- Certificado ---------- */
+.emp-cert{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center;
+  padding:clamp(28px,4vw,48px);border-radius:26px;
+  background:var(--white);color:var(--ink);box-shadow:var(--papel-sombra);
+}
+.emp-cert .emp-ico{color:var(--red);margin-bottom:14px}
+.emp-cert-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,40px);line-height:1.02;text-transform:uppercase}
+.emp-cert-t em{font-style:normal;color:var(--red)}
+.emp-cert-d{margin:12px 0 22px;font-size:16px;line-height:1.5;color:var(--body);max-width:46ch}
+.emp-cert-datos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+.emp-cert-datos li{display:flex;gap:14px;align-items:flex-start}
+.emp-cert-datos li > span{width:24px;height:24px;flex:none;color:var(--red);margin-top:2px}
+.emp-cert-datos svg{width:100%;height:100%;display:block}
+.emp-cert-datos b{display:block;font-size:16px;font-weight:700}
+.emp-cert-datos p{margin-top:6px;font-size:16px;line-height:1.45;color:var(--body)}
+
+/* ---------- Historias ---------- */
+.emp-historias-sec{background:var(--white)}
+.emp-historias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.emp-historia{
+  position:relative;display:flex;flex-direction:column;gap:18px;margin:0;padding:26px 24px 22px;border-radius:18px;
+  background:var(--white);border:0;box-shadow:var(--papel-sombra);
+}
+.emp-historia blockquote{margin:-6px 0 0;flex:1;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.emp-comillas{display:block;width:30px;height:30px;color:var(--red)}
+.emp-comillas svg{width:100%;height:100%;display:block}
+.emp-historia figcaption{display:flex;gap:12px;align-items:center}
+.emp-historia figcaption b{display:block;font-size:15px;color:var(--ink)}
+.emp-historia figcaption span span{display:block;margin-top:3px;font-size:14px;color:var(--body)}
+.emp-avatar{
+  width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:var(--white);border:1px solid var(--line);color:var(--red-700);font-weight:700;font-size:15px;
+}
+.emp-ejemplo{
+  position:absolute;top:16px;right:16px;padding:4px 10px;border-radius:999px;
+  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-2);background:var(--white);border:1px solid var(--line);
+}
+
+/* ---------- Cifras ---------- */
+/* Las cifras comparten el fondo blanco y se agrupan con una sombra suave. */
+.emp-cifras{margin-top:clamp(40px,5vw,64px);padding:30px 12px;border-radius:var(--r-lg);background:var(--white);box-shadow:var(--papel-sombra)}
+.emp-cifras .pil-cifras{margin-top:0}
+.emp-cifras .pil-num{color:var(--red)}
+.emp-cifras .pil-cifra{border-color:rgba(255,14,73,.16)}
+
+/* ---------- Contacto y preguntas ---------- */
+.emp-contacto-datos{min-width:0;padding:clamp(24px,3vw,36px);border-radius:var(--r-lg);background:var(--white);box-shadow:var(--papel-sombra)}
+.emp-contacto{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.emp-faq{padding-top:16px}
+.emp-canales{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:16px}
+.emp-canales li{display:flex;gap:14px;align-items:center}
+.emp-canales li > span{
+  width:44px;height:44px;flex:none;padding:11px;border-radius:12px;color:var(--red);
+  background:#fff;border:1px solid rgba(var(--indigo-rgb),.18);
+}
+.emp-canales svg{width:100%;height:100%;display:block}
+.emp-canales b{display:block;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.emp-canales a,.emp-canales p{font-size:16px;font-weight:600;color:var(--ink)}
+.emp-canales a:hover{color:var(--red)}
+.emp-canales li > div{min-width:0}
+.emp-canales a{overflow-wrap:anywhere}
+.emp-contacto-datos .btn{max-width:100%;white-space:normal;text-align:center}
+.emp-faq-t{font-family:'Barlow',sans-serif;font-weight:600;font-size:22px;color:var(--ink);margin-bottom:10px}
+.emp-faq-item{border-bottom:1px solid var(--line)}
+.emp-faq-item[open]{padding-inline:18px;margin-inline:-18px;border-radius:var(--r-md);background:var(--white)}
+.emp-faq-item summary{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;cursor:pointer;
+  list-style:none;font-size:16.5px;font-weight:600;color:var(--ink);
+}
+.emp-faq-item summary::-webkit-details-marker{display:none}
+.emp-faq-item summary::after{
+  content:'';flex:none;width:12px;height:12px;margin-right:4px;
+  border-right:2px solid var(--red);border-bottom:2px solid var(--red);
+  transform:rotate(45deg) translateY(-3px);transition:transform .3s var(--ease);
+}
+.emp-faq-item[open] summary::after{transform:rotate(225deg) translate(-3px,0)}
+.emp-faq-item summary:hover{color:var(--red)}
+.emp-faq-item p{padding:0 0 18px;font-size:16px;line-height:1.55;color:var(--body)}
+
+/* ---------- Ventanas (dialog) ---------- */
+.emp-dlg{
+  width:min(720px,calc(100% - 32px));max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:24px;
+  background:#fff;color:var(--ink);box-shadow:0 30px 80px rgba(var(--negro-rgb),.35);overflow:auto;
+}
+.emp-dlg::backdrop{background:rgba(var(--negro-rgb),.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.emp-dlg[open]{animation:empDlg .32s var(--ease)}
+@keyframes empDlg{from{opacity:0;transform:translateY(16px)}}
+.emp-dlg-caja{position:relative;padding:clamp(24px,4vw,40px)}
+.emp-dlg-cerrar{
+  position:absolute;top:16px;right:16px;width:38px;height:38px;padding:9px;border:0;border-radius:50%;
+  background:var(--gris-100);color:var(--ink);cursor:pointer;
+}
+.emp-dlg-cerrar svg{width:100%;height:100%;display:block}
+.emp-dlg-k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red-700)}
+.emp-dlg-t{margin-top:6px;padding-right:40px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(26px,3vw,32px);line-height:1.05;text-transform:uppercase}
+.emp-dlg-d{margin-top:8px;font-size:16px;line-height:1.5;color:var(--body)}
+.emp-campos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.emp-campo{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.emp-campo[hidden]{display:none}
+.emp-campo--ancho{grid-column:1/-1}
+.emp-campo input,.emp-campo select,.emp-campo textarea{
+  width:100%;padding:12px 14px;border:1.5px solid var(--gris-300);border-radius:12px;background:#fff;
+  font:inherit;font-size:16px;font-weight:400;color:var(--ink);transition:border-color .2s var(--ease);
+}
+.emp-campo textarea{resize:vertical}
+.emp-campo select{appearance:none;padding-right:40px;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235C6270' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center/18px no-repeat}
+.emp-campo input:focus,.emp-campo select:focus,.emp-campo textarea:focus{outline:0;border-color:var(--indigo)}
+.emp-campo .is-error{border-color:var(--red-700)}
+.emp-dlg-error{margin-top:14px;font-size:14px;font-weight:600;color:var(--red-700)}
+.emp-dlg-enviar{margin-top:22px}
+.emp-dlg-ok{text-align:center;padding:20px 0 8px}
+.emp-dlg-ok .emp-dlg-t{padding-right:0}
+.emp-dlg-ok .emp-dlg-d{max-width:42ch;margin:10px auto 24px}
+.emp-ok-ico{
+  display:grid;place-items:center;width:68px;height:68px;margin:0 auto 16px;padding:16px;border-radius:50%;
+  background:var(--white);color:var(--red);
+}
+.emp-ok-ico svg{width:100%;height:100%;display:block}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1180px){
+  .emp-clubes{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .emp-hero .car-hero-title{font-size:clamp(28px,5.2vw,44px)}
+  .emp-hero .car-hero-sub{font-size:16px;max-width:27ch}
+  .emp-hero.car-hero--hub .car-hero-inner{padding-bottom:40px}
+  .emp-emp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .emp-emp:first-child{grid-row:auto;grid-column:1/-1;padding:28px}
+  .emp-emp:first-child .emp-ico{width:44px;height:44px;margin-bottom:0}
+  .emp-emp:first-child .emp-emp-t{font-size:28px}
+  /* En movil, una debajo de otra y en horizontal: foto a la izquierda y
+     texto al lado. Apiladas con la foto arriba median unos 330px cada
+     una y las tres ocupaban mas de una pantalla. */
+  .emp-perfiles{grid-template-columns:1fr;gap:12px}
+  .emp-perfil{flex-direction:row;border-radius:var(--r-md)}
+  .emp-perfil-foto{flex:none;width:118px;aspect-ratio:auto}
+  .emp-perfil-cuerpo{padding:16px 18px;gap:4px}
+  .emp-perfil-cuerpo b{font-size:24px}
+  .emp-perfil-d{font-size:16px}
+  .emp-perfil-ir{padding-top:6px}
+  /* Con tres cards en dos columnas la tercera quedaba huerfana: la
+     destacada (bolsa) ocupa toda la fila y las otras dos van debajo. */
+  .emp-serv-grid{grid-template-columns:1fr 1fr}
+  .emp-serv--destacada{grid-column:1/-1}
+  /* La rueda en movil: sin columnas a los lados. Debajo, los ocho pasos
+     en lista corta (numero y titulo) y la descripcion solo en el activo:
+     se ve la ruta entera sin tocar nada. Con un solo paso a la vista
+     habia que tocar ocho veces; con los ocho completos la seccion pasaba
+     de 1.200px. */
+  .emp-rueda{grid-template-columns:1fr;grid-template-rows:none;row-gap:0}
+  .emp-rueda-disco{grid-column:1;grid-row:auto;width:min(100%,320px);margin:0 auto}
+  /* Las flechas van entre la rueda y la lista */
+  .emp-rueda-nav{display:flex;justify-content:center;gap:12px;margin-top:16px}
+  /* Alto fijo al del paso mas largo (los que llevan enlace, 418px): al
+     avanzar solo, la seccion crecia y encogia hasta 52px y movia todo lo
+     de debajo */
+  .emp-rueda-lista{order:1;display:block;width:100%;max-width:480px;min-height:460px;margin:16px auto 0;padding:0}
+  .emp-rueda-paso:nth-child(n){
+    grid-column:auto;grid-row:auto;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:baseline;
+    padding:11px 14px;border-radius:var(--r-md);text-align:left;transition:background .3s var(--ease),box-shadow .3s var(--ease);
+  }
+  .emp-rueda-n{margin:0}
+  .emp-rueda-paso b{margin:0;font-size:17px}
+  .emp-rueda-txt,.emp-rueda-ir{grid-column:2;display:none}
+  .emp-rueda-paso:nth-child(n) .emp-rueda-txt,.emp-rueda-paso:nth-child(n) .emp-rueda-ir{margin-left:0}
+  .emp-rueda-paso.is-on{background:#fff;box-shadow:0 8px 22px rgba(var(--negro-rgb),.07),0 1px 3px rgba(var(--negro-rgb),.05)}
+  .emp-rueda-paso.is-on .emp-rueda-txt{display:block;margin-top:4px;animation:empRuedaEntra .4s var(--ease)}
+  .emp-rueda-paso.is-on .emp-rueda-ir{display:flex;animation:empRuedaEntra .4s var(--ease)}
+  .emp-historias{grid-template-columns:1fr 1fr}
+  .emp-cert,.emp-contacto{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  .emp-hero .car-hero-title{font-size:clamp(26px,8vw,40px)}
+  .emp-perfil-foto{width:96px}
+  .emp-perfil-cuerpo{padding:18px 16px}
+  .emp-serv{padding:26px}
+  .emp-cert-datos{grid-template-columns:1fr}
+  .emp-cert-t{font-size:34px}
+  .emp-emp:first-child{grid-column:auto;grid-row:auto;padding:28px}
+  .emp-carril-nav:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+  .emp-faq{padding-top:0}
+  .emp-serv-grid,.emp-historias,.emp-clubes,.emp-emp-grid{grid-template-columns:1fr}
+  .emp-campos{grid-template-columns:1fr}
+  /* Clubes, servicios para empresas e historias: en vez de apilarse
+     (la pagina pasaba de 13.000px), carril con imanes como el de "Que
+     aprenderas". La siguiente tarjeta asoma y dice "desliza". */
+  .emp-clubes,.emp-emp-grid,.emp-historias{
+    grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;
+    gap:12px;margin-inline:calc(-1 * var(--gut));padding:6px var(--gut) 12px;
+    overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none;
+  }
+  .emp-clubes::-webkit-scrollbar,.emp-emp-grid::-webkit-scrollbar,.emp-historias::-webkit-scrollbar{display:none}
+  .emp-club,.emp-emp,.emp-historia{scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){
+  .emp-perfil,.emp-perfil-foto img,.emp-club,.emp-emp,.emp-dlg[open]{transition:none;animation:none}
 }

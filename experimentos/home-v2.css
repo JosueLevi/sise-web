@@ -105,7 +105,7 @@
   display:flex;align-items:center;gap:9px;justify-content:center;
   margin-bottom:16px;font-size:14px;color:var(--muted);
 }
-.crumb a{color:var(--red-700);font-weight:600}
+.crumb a{color:var(--red);font-weight:600}
 .crumb a:hover{text-decoration:underline}
 .crumb span:last-child{color:var(--body)}
 

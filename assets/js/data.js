@@ -51,6 +51,20 @@ const FLOTANTES = {
          mensaje. Si se crea uno, basta con poner url y borrar lo demas. */
       { label: 'Retomar mi carrera',      numero: '51924298424', texto: 'Hola, quiero retomar mi carrera en SISE.' }
     ]
+  },
+  /* Paginas con su propio WhatsApp: la pagina lo pide con
+     <body data-wa="clave"> y el boton verde usa estas opciones en vez
+     de las de admision. */
+  whatsappPagina: {
+    empleabilidad: {
+      numero: '51920141309',
+      opciones: [
+        { label: 'Bolsa de trabajo',        texto: 'Hola, tengo una consulta sobre la Bolsa de Trabajo SISE.' },
+        { label: 'Clubes empresariales',    texto: 'Hola, quiero información sobre los Clubes Empresariales SISE.' },
+        { label: 'Certificado de empleabilidad', texto: 'Hola, tengo una consulta sobre el Certificado para la Empleabilidad.' },
+        { label: 'Soy una empresa',         texto: 'Hola, represento a una empresa y quiero información sobre los servicios de empleabilidad.' }
+      ]
+    }
   }
 };
 
