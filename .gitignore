@@ -20,3 +20,8 @@ node_modules/
 
 # Material de referencia que nos pasan (no se publica)
 assets/referencia/
+
+# Originales en PNG que se quedan solo en local: pesan 5 MB cada uno y
+# ninguna pagina los usa (la web sirve las versiones .webp)
+assets/img/carrera - logistica.png
+assets/img/testimonio.png
