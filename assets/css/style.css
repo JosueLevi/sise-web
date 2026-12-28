@@ -2149,11 +2149,15 @@ body:not(.form-abierto):not(.form-cerrando) .lead-card--seccion :is(.lead-title,
   top:0;padding:0;border:0;border-bottom:1.5px solid var(--ink-2);border-radius:0;
 }
 .lead-card--seccion .notch legend{display:none}
-.lead-card--seccion .field > label{left:0;top:36px;font-size:16px;line-height:1.2;max-width:100%}
+/* En regular, como el dato que se escribe. Flotada (12px) y con error
+   vuelve a 500: a ese tamano y en rojo, el trazo fino se perdia.
+   Sin el translateY(-50%) del resto: la dejaba en 26,4px, y segun la
+   pantalla eso puede suavizar la letra. Interlineado fijo para que no salte al flotar. */
+.lead-card--seccion .field > label{left:0;top:26px;transform:none;font-size:16px;font-weight:400;line-height:20px;max-width:100%}
 .lead-card--seccion .field input:focus ~ label,
 .lead-card--seccion .field input:not(:placeholder-shown) ~ label,
 .lead-card--seccion .field.is-open > label,
-.lead-card--seccion .field.is-filled > label{top:12px;font-size:12px;max-width:100%}
+.lead-card--seccion .field.is-filled > label{top:2px;font-size:12px;font-weight:500;max-width:100%}
 /* Sin el halo de los campos con caja: rodeaba una caja que ya no esta */
 .lead-card--seccion .field input:focus ~ .notch,
 .lead-card--seccion .field.is-open .sel-btn ~ .notch{
@@ -2162,7 +2166,7 @@ body:not(.form-abierto):not(.form-cerrando) .lead-card--seccion :is(.lead-title,
 .lead-card--seccion .sel-btn:focus-visible{outline:0}
 .lead-card--seccion .sel-btn:focus-visible ~ .notch{border-color:var(--red-600);box-shadow:0 1px 0 var(--red-600)}
 .lead-card--seccion .field.has-error .notch{border-color:var(--red-600);box-shadow:0 1px 0 var(--red-600)}
-.lead-card--seccion .field.has-error > label{color:var(--red-700)}
+.lead-card--seccion .field.has-error > label{color:var(--red-700);font-weight:500}
 .lead-card--seccion .field.has-error input{background:none}
 
 .lead-card--seccion .check{font-size:14px;gap:12px;align-items:center}
