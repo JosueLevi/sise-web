@@ -8,7 +8,7 @@
 <meta name="description" content="Instituto Superior SISE. Más de 24 carreras profesionales semipresenciales y 100% virtuales. 12 sedes en Lima y Callao. 40 años formando profesionales.">
 <meta name="theme-color" content="#FF0E49">
 
-<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=839">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=849">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
@@ -19,7 +19,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/barlow-400.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/barlow-condensed-800.woff2">
 <link rel="preload" as="image" href="assets/img/hero-01.webp?v=3">
-<link rel="stylesheet" href="assets/css/style.css?v=839">
+<link rel="stylesheet" href="assets/css/style.css?v=849">
 </head>
 <body class="inicio">
 
@@ -103,86 +103,6 @@
 
     </div>
 
-    <!-- Formulario de admisión -->
-    <div class="lead-card" id="form">
-      <button class="lead-cerrar" id="cerrarForm" type="button" aria-label="Cerrar formulario">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-      </button>
-      <h2 class="lead-title">¡Más Información <em>Aquí!</em></h2>
-
-      <form class="lead-form" id="leadForm" novalidate>
-        <div class="mod-switch" role="radiogroup" aria-label="¿Qué modalidad te gustaría estudiar?">
-          <button type="button" class="mod-opt is-on" role="radio" aria-checked="true" data-mod="Semipresencial">
-            <span>Semipresencial</span><span data-ico="semipresencial" aria-hidden="true"></span>
-          </button>
-          <button type="button" class="mod-opt" role="radio" aria-checked="false" data-mod="Virtual">
-            <span>Virtual</span><span data-ico="virtual" aria-hidden="true"></span>
-          </button>
-          <input type="hidden" name="modalidad" id="f-modalidad" value="Semipresencial">
-        </div>
-
-        <div class="field">
-          <select id="f-carrera" name="carrera" required>
-            <option value=""></option>
-          </select>
-          <label for="f-carrera">Carreras<i>*</i></label>
-        </div>
-        <div class="field">
-          <select id="f-sede" name="sede" required>
-            <option value=""></option>
-          </select>
-          <label for="f-sede">Sede<i>*</i></label>
-        </div>
-
-        <div class="field">
-          <input id="f-nombres" name="nombres" type="text" autocomplete="given-name" placeholder="Ej. Josué" required>
-          <label for="f-nombres">Nombres<i>*</i></label>
-        </div>
-        <div class="field">
-          <input id="f-apellidos" name="apellidos" type="text" autocomplete="family-name" placeholder="Ej. Frías Aquino" required>
-          <label for="f-apellidos">Apellidos<i>*</i></label>
-        </div>
-
-        <div class="field">
-          <input id="f-dni" name="dni" type="text" inputmode="numeric" maxlength="8" placeholder="Ej. 72412629" required>
-          <label for="f-dni">DNI<i>*</i></label>
-        </div>
-        <div class="field">
-          <input id="f-celular" name="celular" type="tel" inputmode="numeric" maxlength="9" autocomplete="tel" placeholder="Ej. 960619753" required>
-          <label for="f-celular">Celular<i>*</i></label>
-        </div>
-
-        <div class="field">
-          <input id="f-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="Ej. josue@gmail.com" required>
-          <label for="f-correo">Correo<i>*</i></label>
-        </div>
-        <div class="field">
-          <!-- Los años los pone main.js: siempre llegan hasta el actual -->
-          <select id="f-anio" name="anio" required>
-            <option value=""></option>
-          </select>
-          <label for="f-anio">Año de egreso<i>*</i></label>
-        </div>
-
-        <label class="check">
-          <input type="checkbox" name="privacidad" required>
-          <span class="box" aria-hidden="true"></span>
-          <span class="txt">Acepto la <a href="politica-de-privacidad.html" target="_blank" rel="noopener">política de privacidad del instituto SISE</a>.</span>
-        </label>
-
-        <label class="check">
-          <input type="checkbox" name="comerciales">
-          <span class="box" aria-hidden="true"></span>
-          <span class="txt">Acepto recibir información por las <a href="#" target="_blank" rel="noopener">Finalidades Comerciales Adicionales</a> (opcional).</span>
-        </label>
-
-        <button class="submit-btn" type="submit">
-          <span>Solicitar Información</span>
-          <span data-ico="flecha-circulo" aria-hidden="true"></span>
-        </button>
-        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
-      </form>
-    </div>
   </div>
 
   <div class="hero-nav" id="heroNav" hidden>
@@ -195,7 +115,7 @@
 <section class="section hub" id="carreras">
   <div class="shell">
     <header class="section-head reveal">
-      <h2 class="section-title">&iquest;Qu&eacute; quieres <em>estudiar?</em></h2>
+      <h2 class="section-title">Estudia a tu <em>manera</em></h2>
       <p class="section-sub">Elige un camino y descubre todo lo que SISE tiene para ti.</p>
     </header>
 
@@ -204,7 +124,7 @@
         <span class="hub-photo" data-bg="assets/img/hub-semipresencial.webp"></span>
         <span class="hub-sello">25 carreras</span>
         <span class="hub-body">
-          <span class="hub-title">Carreras <br>Semipresenciales</span>
+          <span class="hub-title">Carreras <br>semipresenciales</span>
         </span>
       </a>
 
@@ -212,7 +132,7 @@
         <span class="hub-photo" data-bg="assets/img/hub-virtual.webp"></span>
         <span class="hub-sello">11 carreras</span>
         <span class="hub-body">
-          <span class="hub-title">Carreras <br>Virtuales</span>
+          <span class="hub-title">Carreras <br>virtuales</span>
         </span>
       </a>
 
@@ -227,6 +147,101 @@
   </div>
 </section>
 
+<!-- ============ FORMULARIO DE ADMISION ============ -->
+<!-- Salio del banner: alli competia con el video y el lema. La tarjeta es
+     la misma que se abre como emergente desde el flotante y los "pedir
+     informacion"; su titulo propio (.lead-title) solo se ve ahi. -->
+<section class="section adm" id="admision">
+  <div class="shell adm-in">
+    <header class="section-head reveal">
+      <h2 class="section-title">Da el primer <em>paso</em></h2>
+      <p class="section-sub">Elige tu modalidad, d&eacute;janos tus datos y un asesor te contacta el mismo d&iacute;a.</p>
+    </header>
+
+    <div class="adm-hueco">
+      <div class="lead-card lead-card--seccion" id="form">
+        <button class="lead-cerrar" id="cerrarForm" type="button" aria-label="Cerrar formulario">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+        <h2 class="lead-title">¡Más Información <em>Aquí!</em></h2>
+
+        <form class="lead-form" id="leadForm" novalidate>
+          <div class="mod-switch" role="radiogroup" aria-label="¿Qué modalidad te gustaría estudiar?">
+            <button type="button" class="mod-opt is-on" role="radio" aria-checked="true" data-mod="Semipresencial">
+              <span>Semipresencial</span><span data-ico="semipresencial" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="mod-opt" role="radio" aria-checked="false" data-mod="Virtual">
+              <span>Virtual</span><span data-ico="virtual" aria-hidden="true"></span>
+            </button>
+            <input type="hidden" name="modalidad" id="f-modalidad" value="Semipresencial">
+          </div>
+
+          <div class="field">
+            <select id="f-carrera" name="carrera" required>
+              <option value=""></option>
+            </select>
+            <label for="f-carrera">Elige tu carrera<i>*</i></label>
+          </div>
+          <div class="field">
+            <select id="f-sede" name="sede" required>
+              <option value=""></option>
+            </select>
+            <label for="f-sede">Elige tu sede<i>*</i></label>
+          </div>
+
+          <div class="field">
+            <input id="f-nombres" name="nombres" type="text" autocomplete="given-name" placeholder="Ej. Josué" required>
+            <label for="f-nombres">Ingresa tus nombres<i>*</i></label>
+          </div>
+          <div class="field">
+            <input id="f-apellidos" name="apellidos" type="text" autocomplete="family-name" placeholder="Ej. Frías Aquino" required>
+            <label for="f-apellidos">Ingresa tus apellidos<i>*</i></label>
+          </div>
+
+          <div class="field">
+            <input id="f-correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="Ej. josue@gmail.com" required>
+            <label for="f-correo">Ingresa tu correo<i>*</i></label>
+          </div>
+          <div class="field">
+            <input id="f-celular" name="celular" type="tel" inputmode="numeric" maxlength="9" autocomplete="tel" placeholder="Ej. 960619753" required>
+            <label for="f-celular">Ingresa tu celular<i>*</i></label>
+          </div>
+
+          <div class="field">
+            <!-- Los años los pone main.js: siempre llegan hasta el actual -->
+            <select id="f-anio" name="anio" required>
+              <option value=""></option>
+            </select>
+            <label for="f-anio">Elige tu año de egreso<i>*</i></label>
+          </div>
+          <div class="field">
+            <input id="f-dni" name="dni" type="text" inputmode="numeric" maxlength="8" placeholder="Ej. 72412629" required>
+            <label for="f-dni">Ingresa tu DNI<i>*</i></label>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" name="privacidad" required>
+            <span class="box" aria-hidden="true"></span>
+            <span class="txt">Acepto la <a href="politica-de-privacidad.html" target="_blank" rel="noopener">política de privacidad del instituto SISE</a>.</span>
+          </label>
+
+          <label class="check">
+            <input type="checkbox" name="comerciales">
+            <span class="box" aria-hidden="true"></span>
+            <span class="txt">Acepto recibir información por las <a href="#" target="_blank" rel="noopener">Finalidades Comerciales Adicionales</a> (opcional).</span>
+          </label>
+
+          <button class="submit-btn" type="submit">
+            <span>Solicitar Información</span>
+            <span data-ico="flecha-circulo" aria-hidden="true"></span>
+          </button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ ¿POR QUÉ ELEGIR SISE? ============ -->
 <!-- Panel con carril: el titulo pasa con el scroll normal y despues la
      fila (video + laboratorios) se queda fija a pantalla completa
@@ -236,7 +251,7 @@
   <div class="pq-panel">
     <header class="section-head reveal">
       <h2 class="section-title">&iquest;Por qu&eacute; elegir <em>SISE?</em></h2>
-      <p class="section-sub">M&iacute;ralo en un minuto y explora nuestros laboratorios.</p>
+      <p class="section-sub">Calidad docente, laboratorios e infraestructura: desc&uacute;brelo en un minuto.</p>
     </header>
 
     <!-- El recorrido: mide una pantalla mas lo que viaja la fila -->
@@ -254,7 +269,8 @@
             </div>
           </div>
         </div>
-        <!-- Guia de deslizamiento: solo cuando la fila se mueve con el dedo -->
+        <!-- Guia: con la fila fija es una barra de avance; si se mueve con
+             el dedo, lleva ademas el "Desliza" -->
         <div class="pq-guia" aria-hidden="true">
           <span class="pq-guia-txt">Desliza
             <svg viewBox="0 0 24 24"><path d="M5 12h14m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -532,9 +548,9 @@
   </button>
 </div>
 
-<script src="assets/js/icons.js?v=839"></script>
-<script src="assets/js/data.js?v=839"></script>
-<script src="assets/js/crm.js?v=839"></script>
-<script src="assets/js/main.js?v=839"></script>
+<script src="assets/js/icons.js?v=849"></script>
+<script src="assets/js/data.js?v=849"></script>
+<script src="assets/js/crm.js?v=849"></script>
+<script src="assets/js/main.js?v=849"></script>
 </body>
 </html>

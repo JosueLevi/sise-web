@@ -333,13 +333,12 @@
       });
 
       /* ---- Arrastre con ratón y dedo ----
-         El formulario y los controles quedan fuera: dentro de ellos se
-         escribe y se pulsa, no se arrastra. */
+         Los controles quedan fuera: se pulsan, no se arrastran. */
       const UMBRAL = 60;
       let x0 = 0, dx = 0, arrastrando = false, pid = null;
 
       function puedeArrastrar(t) {
-        return !t.closest('.lead-card') && !t.closest('.hero-nav') &&
+        return !t.closest('.hero-nav') &&
                !t.closest('a') && !t.closest('button');
       }
 
@@ -429,43 +428,6 @@
     });
     enEscritorio.addEventListener('change', sincroniza);
     sincroniza();
-  }
-
-  /* ---------- Formulario del banner: entra con el primer scroll ----------
-     Al cargar, el banner se ve entero -video incluido- sin la tarjeta
-     encima. Con el primer gesto (rueda, scroll, tecla o toque) entra el
-     formulario con su animacion de siempre y ya no se vuelve a ocultar.
-
-     Y si nadie se mueve, entra solo a los 4,5 s: el formulario es lo
-     que convierte en el banner, y quien llega de un anuncio y se queda
-     mirando sin hacer scroll no lo veria nunca. El tiempo da para ver
-     el arranque del video sin dejar el lado derecho vacio demasiado.
-     Solo pinta en escritorio: en movil la tarjeta es un emergente y la
-     regla que la esconde vive en una media query de 821 para arriba.
-
-     Si se llega con la pagina ya bajada (recarga a mitad) o con #form,
-     no se espera: el formulario sale desde el principio. */
-  const heroForm = $('.hero');
-  const ESPERA_FORM = 4500;
-  let formEnEspera = false;
-  let relojForm = null;
-
-  function revelaForm() {
-    if (!formEnEspera) return;
-    formEnEspera = false;
-    clearTimeout(relojForm);
-    heroForm.classList.remove('form-espera');
-    ['scroll', 'wheel', 'touchmove', 'keydown'].forEach((ev) =>
-      window.removeEventListener(ev, revelaForm));
-  }
-
-  if (heroForm && $('.lead-card', heroForm) &&
-      window.scrollY < 10 && location.hash !== '#form') {
-    formEnEspera = true;
-    heroForm.classList.add('form-espera');
-    ['scroll', 'wheel', 'touchmove', 'keydown'].forEach((ev) =>
-      window.addEventListener(ev, revelaForm, { passive: true }));
-    relojForm = setTimeout(revelaForm, ESPERA_FORM);
   }
 
   /* ============================================================
@@ -837,12 +799,23 @@
   if (abrirForm && formVelo && tarjetaForm) {
     let formDesde = null;
     let relojCierre = 0;
+    const huecoForm = tarjetaForm.closest('.adm-hueco');
+
+    /* Con el formulario del inicio en pantalla, el flotante repite la
+       misma llamada y en movil tapa los campos: se aparta mientras. */
+    if (huecoForm && 'IntersectionObserver' in window) {
+      new IntersectionObserver((ent) => {
+        document.body.classList.toggle('form-a-la-vista', ent[ent.length - 1].isIntersecting);
+      }, { rootMargin: '-25% 0px -25% 0px' }).observe(huecoForm);
+    }
 
     function abreForm() {
       formDesde = document.activeElement;
-      // En el inicio la tarjeta espera oculta al primer scroll
-      revelaForm();
       clearTimeout(relojCierre);
+      /* En el inicio la tarjeta sale de su seccion al abrirse: sin
+         guardarle el sitio, la seccion se encogia y la pagina entera
+         saltaba por detras del velo. */
+      if (huecoForm) huecoForm.style.minHeight = huecoForm.offsetHeight + 'px';
       document.body.classList.remove('form-cerrando');
       /* Al bloquear el scroll desaparece la barra y toda la pagina se
          ensanchaba de golpe por detras del velo; se compensa su ancho. */
@@ -869,6 +842,7 @@
       relojCierre = setTimeout(() => {
         document.body.classList.remove('form-cerrando');
         if (!document.body.classList.contains('form-abierto')) formVelo.hidden = true;
+        if (huecoForm) huecoForm.style.minHeight = '';
       }, 240);
       document.body.style.overflow = '';
       document.body.style.paddingRight = '';
@@ -2133,8 +2107,8 @@
      ============================================================
      El video y las tarjetas de los laboratorios van en una fila. En
      escritorio el panel se queda fijo y el scroll la desplaza (lo hace
-     el CSS); aqui solo se pinta, se mide cuanto tiene que viajar y se
-     abre cada laboratorio en la ventana compartida (7d). */
+     el CSS); aqui solo se pinta y se mide cuanto tiene que viajar. Las
+     tarjetas de los laboratorios no se pulsan. */
   const pqSeccion = $('#porque');
   const pqCarril  = $('#pqCarril');
   const PQ = (typeof PORQUE_SLIDES !== 'undefined') ? PORQUE_SLIDES
@@ -2147,7 +2121,6 @@
     const videoView = $('#pqVideoView');
     const pqCaja = $('#pqCaja');
     const pqPin  = $('.pq-pin', pqSeccion);
-    const dos = (n) => String(n).padStart(2, '0');
 
     /* --- Video: portada propia, sin autoplay --- */
     const idYT    = videoView.dataset.yt;
@@ -2172,24 +2145,16 @@
       if (poster) poster.remove();
       if (btnPlay) btnPlay.remove();
     }
-    // Abrir un laboratorio pausa el video si estaba sonando
-    function pausaYT() {
-      const f = ytCargado && videoView.querySelector('iframe');
-      if (f && f.contentWindow) f.contentWindow.postMessage(
-        JSON.stringify({ event: 'command', func: 'pauseVideo', args: '' }), '*');
-    }
     if (btnPlay) btnPlay.addEventListener('click', cargaYT);
 
     /* --- Tarjetas --- */
-    pqCarril.insertAdjacentHTML('beforeend', slides.map((s, i) => `
-      <button class="pq-lab" type="button" data-i="${i}"
-              aria-label="Ver ${esc(s.titulo || 'laboratorio')} en grande">
+    pqCarril.insertAdjacentHTML('beforeend', slides.map((s) => `
+      <div class="pq-lab">
         <span class="pq-lab-foto" ${attrFondo(s.imgMovil || s.img, false)}></span>
         <span class="pq-texto">
           <span class="pq-nombre">${esc(s.titulo || '')}</span>
-          ${s.texto ? `<span class="pq-desc">${esc(s.texto)}</span>` : ''}
         </span>
-      </button>`).join(''));
+      </div>`).join(''));
     observarNuevos(pqCarril);
 
     /* --- Cuanto tiene que viajar la fila ---
@@ -2229,88 +2194,14 @@
     sigueFila();
     window.addEventListener('resize', sigueFila, { passive: true });
 
-    /* Con teclado, una tarjeta que aun no ha llegado estaria fuera de la
-       ventana: se baja la pagina lo justo para traerla. */
-    pqCarril.addEventListener('focusin', (e) => {
-      const t = e.target.closest('.pq-lab, .pq-video, .pq-play');
-      if (!t || !fijo()) return;
-      const tarjeta = t.closest('.pq-lab, .pq-video');
-      const cs = getComputedStyle(pqCaja);
-      const visible = pqCaja.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      const viaje = mideViaje();
-      const hace = Math.min(viaje, Math.max(0, tarjeta.offsetLeft + tarjeta.offsetWidth - visible));
-      // el tramo fijo empieza donde empieza el recorrido, no la seccion
+    /* Con teclado, al volver al video desde abajo la fila esta viajada y
+       el boton queda fuera de la ventana: se sube al inicio del tramo
+       fijo. Solo con foco de teclado: al pulsar con el raton, el salto
+       movia el boton justo debajo del puntero. */
+    if (btnPlay) btnPlay.addEventListener('focus', () => {
+      if (!fijo() || !btnPlay.matches(':focus-visible')) return;
       const inicio = $('.pq-recorrido', pqSeccion).getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: inicio + hace, behavior: 'instant' });
-    });
-
-    /* --- Laboratorio en grande, en la ventana compartida ---
-       vModal, vCaja, vCerrar y vDesde se declaran en 7d: aqui solo se
-       usan al pulsar, cuando ya existen. */
-    const flechaNav = (dir, etiqueta, d) =>
-      `<button class="labs-flecha" type="button" data-dir="${dir}" aria-label="${etiqueta}">
-         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none"
-              stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-              stroke-linejoin="round"/></svg>
-       </button>`;
-    let actual = 0;
-
-    function pintaEspacio(i) {
-      actual = (i + slides.length) % slides.length;
-      const s = slides[actual];
-      const foto = $('.vm-foto', vCaja);
-      foto.src = s.img;
-      foto.alt = s.titulo || '';
-      $('.pq-now-name', vCaja).textContent = s.titulo || '';
-      $('.pq-now-count', vCaja).textContent = dos(actual + 1) + ' / ' + dos(slides.length);
-      $('.pq-now-desc', vCaja).textContent = s.texto || '';
-      vModal.setAttribute('aria-label', s.titulo || 'Laboratorio SISE');
-    }
-
-    function abreEspacio(i, desde) {
-      if (!vModal || !vCaja) return;
-      pausaYT();
-      vDesde = desde;
-      vCaja.classList.remove('vm-caja--ancha');
-      vCaja.classList.add('vm-caja--foto');
-      vCaja.innerHTML = `
-        <img class="vm-foto" alt="" decoding="async">
-        <div class="vm-pie">
-          <div class="vm-pie-txt">
-            <p class="pq-now"><span class="pq-now-name"></span><span class="pq-now-count"></span></p>
-            <p class="pq-now-desc"></p>
-          </div>
-          <div class="vm-pie-acc">
-            <a class="btn btn-pill pq-cta" href="#contacto">Agenda tu visita
-              <svg class="ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <div class="vm-nav">
-              ${flechaNav(-1, 'Laboratorio anterior', 'M15 5l-7 7 7 7')}
-              ${flechaNav(1, 'Laboratorio siguiente', 'M9 5l7 7-7 7')}
-            </div>
-          </div>
-        </div>`;
-      $$('.vm-nav .labs-flecha', vCaja).forEach((b) => b.addEventListener('click', () => {
-        pintaEspacio(actual + Number(b.dataset.dir));
-      }));
-      // El boton lleva al pie de pagina: la ventana tiene que irse
-      $('.pq-cta', vCaja).addEventListener('click', cierraVideo);
-      pintaEspacio(i);
-      vModal.hidden = false;
-      document.body.style.overflow = 'hidden';
-      vCerrar.focus();
-    }
-
-    pqCarril.addEventListener('click', (e) => {
-      const b = e.target.closest('.pq-lab');
-      if (b) abreEspacio(parseInt(b.dataset.i, 10), b);
-    });
-
-    // Con un laboratorio abierto, las flechas del teclado pasan de foto
-    document.addEventListener('keydown', (e) => {
-      if (!vModal || vModal.hidden || !vCaja.classList.contains('vm-caja--foto')) return;
-      if (e.key === 'ArrowRight') pintaEspacio(actual + 1);
-      if (e.key === 'ArrowLeft')  pintaEspacio(actual - 1);
+      window.scrollTo({ top: inicio, behavior: 'instant' });
     });
   }
 
@@ -3101,7 +2992,6 @@
     const id = box.dataset.yt;
     // 9:16 para los Shorts, 16:9 para lo demas
     vCaja.classList.toggle('vm-caja--ancha', box.dataset.forma === 'ancha');
-    vCaja.classList.remove('vm-caja--foto');
     vModal.setAttribute('aria-label', 'Video');
     const f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id) +
@@ -3120,7 +3010,6 @@
     if (!vModal || vModal.hidden) return;
     vModal.hidden = true;
     vCaja.innerHTML = '';          // quitar el iframe corta el sonido
-    vCaja.classList.remove('vm-caja--foto');
     document.body.style.overflow = '';
     if (vDesde) { vDesde.focus(); vDesde = null; }
   }
@@ -3543,6 +3432,16 @@
         panelT.textContent = x.titulo || 'No pudimos enviar tu solicitud';
         panelP.textContent = x.texto || 'Inténtalo otra vez en un momento.';
         panelB.textContent = x.boton || 'Intentar de nuevo';
+      }
+      /* En su seccion el formulario es mas alto que la pantalla del movil
+         y el boton queda al final: el aviso, centrado en la caja, podia
+         salir por encima de lo que se esta viendo. */
+      if (tarjeta && tarjeta.closest('.adm') && !document.body.classList.contains('form-abierto')) {
+        const caja = $('.lead-estado-in', panel);
+        const r = caja.getBoundingClientRect();
+        if (r.top < 100 || r.bottom > window.innerHeight - 20) {
+          caja.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
       }
     }
 

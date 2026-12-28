@@ -18,7 +18,7 @@ caja nueva hay que encajarla en una de estas tres.
 |---|---|---|---|
 | **1** | **Papel** | Tarjeta blanca, esquinas redondeadas, sombra suave | Toda tarjeta que se apoye en el fondo plano: hub de carreras, novedades, logos de convenios, fichas de documento, retratos |
 | **2** | **Foto** | Imagen a sangre + velo hacia abajo + rótulo en pastilla blanca encima | Banner, pilares, laboratorios, experiencias, sede, cierre |
-| **3** | **Vidrio** | Translúcido con desenfoque, **solo sobre una foto** | Formulario y botones del banner, franja de pilares, rótulos de laboratorio, datos de sede, cabecera |
+| **3** | **Vidrio** | Translúcido con desenfoque, **solo sobre una foto** | Formulario de la ficha de carrera, botones del banner, franja de pilares, rótulos de laboratorio, datos de sede, cabecera |
 
 **La restricción importante del vidrio:** necesita algo que desenfocar. Sobre el
 fondo blanco no se ve como vidrio, se ve como un rectángulo gris. Si no hay foto
@@ -173,7 +173,7 @@ Hay **16 valores distintos** de `@media` en la hoja. Los que realmente estructur
 |---|---|
 | **1180px** | Rejillas de 4 columnas bajan a 3 |
 | **1100px** | Las dos columnas de "historia" se apilan |
-| **1024 / 1025px** | El banner deja de ser texto + formulario en fila |
+| **1024 / 1025px** | Ajustes de cabecera y del formulario de la ficha de carrera |
 | **900 / 901px** | Cifras de 4 a 2, rejillas a 1 columna |
 | **820 / 821px** | El banner pasa a maqueta apilada sobre la foto |
 | **700px** | Móvil: rejillas a 2 columnas, carriles a vertical |
@@ -230,7 +230,7 @@ Todo lo anterior respeta `prefers-reduced-motion`, que el guion lee una vez en
 | `pq-` | Panel "Por qué elegir SISE" con carril horizontal fijo | 79 |
 | `sm-` | Menú desplegado / mapa del sitio | 78 |
 | `pil-` | Pilares y tira de cifras | 68 |
-| `lead-` | Formulario de admisión | 61 |
+| `lead-` · `adm-` | Formulario de admisión: en el inicio, sección propia (`.adm`) con campos de línea sobre un degradado claro de `--red` | 61 |
 | `tienda-` | Catálogo de cursos | 59 |
 | `section-` | Cabeceras de sección | 59 |
 | `hero-` | Banner del inicio | 57 |

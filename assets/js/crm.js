@@ -48,7 +48,7 @@
     document.addEventListener('click', function (e) {
       const t = e.target;
       if (t.closest('.floater-wa, .wa-op, [href*="wa.me"], [href*="api.whatsapp"]')) marca('whatsapp');
-      if (t.closest('.egr-play, .egr-video, .exp-card, .pq-lab')) marca('video');
+      if (t.closest('.egr-play, .egr-video, .exp-card, .pq-play')) marca('video');
       if (t.closest('.malla-btn, [download]')) marca('brochure');
     }, true);
 

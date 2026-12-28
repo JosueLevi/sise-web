@@ -202,7 +202,7 @@ const MENU_PANEL = {
 
 /* ---------- 0. BANNER PRINCIPAL ----------
    Cada entrada es una diapositiva del hero. Pasan solas cada 6 s y
-   también con los puntos. El formulario no se mueve: se queda fijo.
+   también con los puntos.
 
    img : foto de fondo (horizontal, 2000 px de ancho o más)
    l1  : primera línea del título, en caja normal
@@ -571,6 +571,8 @@ const SEDE_CONTACTO = {
    imgMovil : recorte vertical 896x1200. ES EL QUE SE USA, en móvil y
               en escritorio: la tarjeta es vertical en las dos.
    titulo   : el texto de la píldora. Corto, sin HTML.
+   texto    : de reserva, hoy no se pinta. Salia en la ventana que abria
+              cada tarjeta, que se quito: no se entendia que se pulsaran.
 */
 const PORQUE_SLIDES = [
   {
@@ -596,8 +598,10 @@ const PORQUE_SLIDES = [
   {
     img: 'assets/img/porque-sise-04.webp',
     imgMovil: 'assets/img/porque-sise-04-movil.webp',
-    titulo: 'Laboratorio de diseño gráfico',
-    texto: 'Estaciones de alto rendimiento con monitores calibrados para creativos.'
+    // La foto es de un laboratorio de computo: se llamaba "de diseño
+    // grafico" y no coincidia con lo que se ve.
+    titulo: 'Laboratorio de cómputo',
+    texto: 'Equipos de cómputo para tus prácticas.'
   },
   {
     img: 'assets/img/porque-sise-05.webp',
