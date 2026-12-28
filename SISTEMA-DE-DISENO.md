@@ -111,8 +111,8 @@ no pedidas a Google: quita dos viajes antes de poder pintar texto.
 
 | Familia | Pesos | Para qué |
 |---|---|---|
-| **Barlow Condensed** | 600 · 700 · 800 · 900 | Todos los títulos |
-| **Barlow** | 400 · 500 · 600 · 700 · 800 | Todo el texto corrido, botones y controles |
+| **Barlow Condensed** | 600 · 700 · 800 · 900 | Todos los títulos, en 700. El 800 queda para el lema del banner |
+| **Barlow** | 400 · 500 · 600 · 700 · 800 | Texto corrido en 400, rótulos y píldoras en 500, botones y negritas en 600. 700 y 800 ya casi no se usan |
 | **Permanent Marker** | 400 | Lettering de marcador del banner del inicio ("COMO SE VIVE"). Solo tiene mayúsculas |
 | **Caveat Brush** | 400 | Rotulador de la parte roja de los títulos de sección, que se reescribe al hacer scroll. Tiene minúsculas: los títulos van en tipo oración. A `1.04em` ocupa lo mismo que la Barlow Condensed que sustituye |
 
@@ -131,7 +131,7 @@ Tamaños fijos más usados en el código: 14px (57), 16px (34), 12px (24),
 
 - Los títulos de sección van en **mayúsculas** (`text-transform:uppercase`).
 - El acento del título va dentro de `<em>`, sin cursiva, en `--red`.
-- En amarillo, el título sube a peso 900: la irradiación del fondo claro hace
+- En amarillo, el título de la tarjeta sube un paso (700 frente a 600): la irradiación del fondo claro hace
   ver la tinta más fina que el blanco sobre rojo o azul.
 - Los subtítulos de sección se cortan a **640px** — a 1.240 una línea son unos
   150 caracteres y el ojo se pierde al cambiar de renglón. *(Excepción expresa
@@ -159,7 +159,7 @@ marcador está al 93% del de la condensada).
 | Token | Valor | Para qué |
 |---|---|---|
 | `--shell` | `1240px` | Ancho máximo del contenido |
-| `--gut` | `24px` (14px en móvil) | Margen lateral |
+| `--gut` | `24px`; en ≤820px, `clamp(20px, 6.2vw, 28px)` (24 en un móvil de 390) | Margen lateral |
 | `--header-h` | `78px` (66px en móvil) | Alto de la cabecera flotante |
 | `--tienda-lado` | `clamp(16px,4vw,72px)` | Margen lateral del catálogo |
 | `--r-sm` · `--r-md` · `--r-lg` · `--r-xl` | 12 · 18 · 26 · 34px | Radios |

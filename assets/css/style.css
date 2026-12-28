@@ -209,7 +209,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 ul{margin:0;padding:0;list-style:none}
 h1,h2,h3,h4{
   font-family:'Barlow Condensed',Impact,sans-serif;
-  font-weight:800;
+  font-weight:700;
   color:var(--ink);
   line-height:1.02;
   letter-spacing:.005em;
@@ -243,7 +243,7 @@ p{margin:0}
 /* ---------- Botones ---------- */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  font-family:'Barlow',sans-serif;font-weight:700;font-size:16px;
+  font-family:'Barlow',sans-serif;font-weight:600;font-size:16px;
   padding:13px 28px;border-radius:10px;cursor:pointer;
   transition:transform .2s var(--ease),background .2s var(--ease),box-shadow .2s var(--ease),color .2s var(--ease);
   white-space:nowrap;
@@ -479,7 +479,7 @@ p{margin:0}
 
 .btn-empleo{
   display:inline-flex;align-items:center;gap:11px;flex:none;
-  background:#fff;color:var(--ink);font-weight:600;font-size:16px;
+  background:#fff;color:var(--ink);font-weight:500;font-size:16px;
   padding:13px 26px;border-radius:999px;white-space:nowrap;
   transition:background .22s var(--ease),transform .22s var(--ease),box-shadow .22s var(--ease);
 }
@@ -598,7 +598,7 @@ p{margin:0}
 .sm-cols{display:contents}
 /* Rojo de marca, no el oscuro: es el color con el que se reconoce SISE.
    A 19px en negrita cuenta como texto grande y basta con 3:1. */
-.sm-col-t{font-weight:700;font-size:19px;color:var(--red);margin-bottom:14px}
+.sm-col-t{font-weight:600;font-size:19px;color:var(--red);margin-bottom:14px}
 .sm-col a{
   display:block;padding:7px 0;font-size:16px;color:var(--body);
   text-wrap:pretty;
@@ -610,7 +610,7 @@ p{margin:0}
 /* Donde estas ahora: negrita y una linea roja debajo. En rojo entero
    pesaba mas que los titulos de grupo. */
 .sm-col a[aria-current="page"]{
-  font-weight:700;
+  font-weight:600;
   text-decoration:underline;
   text-decoration-color:var(--red);
   text-decoration-thickness:2.5px;
@@ -619,7 +619,7 @@ p{margin:0}
 
 /* ---- Accesos por area ---- */
 .sm-sub-t{
-  margin-top:18px;font-size:12px;font-weight:700;letter-spacing:.08em;
+  margin-top:18px;font-size:12px;font-weight:600;letter-spacing:.08em;
   text-transform:uppercase;color:var(--muted);
 }
 .sm-areas{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
@@ -634,7 +634,7 @@ p{margin:0}
 .sm-side{align-self:start;display:grid;gap:14px}
 .sm-cta{background:var(--red-600);color:#fff;border-radius:18px;padding:22px 20px}
 .sm-cta-t{
-  font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;
   font-size:22px;line-height:1.05;color:#fff;
 }
 .sm-cta-p{margin:8px 0 16px;font-size:14px;line-height:1.5;color:var(--blanco-2)}
@@ -657,7 +657,7 @@ p{margin:0}
 .sm-card-ico svg{width:100%;height:100%;display:block}
 .sm-card-t{font-size:14px;font-weight:600;color:var(--ink);line-height:1.25}
 .sm-card-link{
-  display:inline-block;margin-top:2px;font-size:14px;font-weight:600;color:var(--red);
+  display:inline-block;margin-top:2px;font-size:14px;font-weight:500;color:var(--red);
 }
 .sm-card-link:hover{text-decoration:underline}
 
@@ -673,7 +673,7 @@ p{margin:0}
 }
 .sm-via-ico{display:block;width:18px;height:18px;flex:none;color:var(--red)}
 .sm-via-txt{display:flex;flex-direction:column;line-height:1.25}
-.sm-via-txt b{font-weight:700;color:var(--ink);font-size:14px}
+.sm-via-txt b{font-weight:600;color:var(--ink);font-size:14px}
 .sm-via-txt span{font-size:13px;color:var(--body)}
 .sm-via-ico svg{width:100%;height:100%;display:block}
 .sm-via:hover{color:var(--red)}
@@ -964,7 +964,7 @@ body.form-abierto .lead-card .field .sel-list{
 }
 
 .lead-title{
-  text-align:center;font-size:22px;font-weight:800;color:var(--ink);
+  text-align:center;font-size:22px;font-weight:700;color:var(--ink);
   letter-spacing:.005em;margin-bottom:11px;
 }
 .lead-title em{font-style:normal;color:var(--red)}
@@ -982,7 +982,7 @@ body.form-abierto .lead-card .field .sel-list{
 }
 .mod-opt svg{width:21px;height:21px;flex:none}
 .mod-opt:hover{border-color:#F6B9C9;color:var(--red)}
-.mod-opt.is-on{background:#FBDCE4;border-color:#FBDCE4;color:var(--red-700);font-weight:600}
+.mod-opt.is-on{background:#FBDCE4;border-color:#FBDCE4;color:var(--red-700);font-weight:500}
 
 /* En el formulario la modalidad es un control segmentado: una sola
    capsula con una pastilla blanca que se desliza a la opcion elegida.
@@ -1005,7 +1005,7 @@ body.form-abierto .lead-card .field .sel-list{
   transition:color .2s var(--ease);
 }
 .lead-form .mod-opt:hover{color:var(--red)}
-.lead-form .mod-opt.is-on{background:transparent;color:var(--red-700);font-weight:600}
+.lead-form .mod-opt.is-on{background:transparent;color:var(--red-700);font-weight:500}
 .lead-form .mod-opt:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.lead-form .mod-switch::before{transition:none}}
 
@@ -1159,7 +1159,7 @@ body.form-abierto .lead-card .field .sel-list{
 .check input:checked + .box{background:var(--red);border-color:var(--red)}
 .check input:checked + .box::after{opacity:1;transform:rotate(45deg) scale(1)}
 .check input:focus-visible + .box{outline:3px solid var(--red);outline-offset:2px}
-.check a{color:inherit;font-weight:700}
+.check a{color:inherit;font-weight:600}
 .check a:hover{color:var(--red)}
 .check-just .txt{text-align:justify}
 .check.has-error .box{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,14,73,.22)}
@@ -1205,7 +1205,7 @@ body.form-abierto .lead-card .field .sel-list{
 .floater-badge{
   position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;padding:0 5px;
   border-radius:999px;background:var(--red-600);color:#fff;
-  font-size:12px;font-weight:700;line-height:20px;text-align:center;
+  font-size:12px;font-weight:600;line-height:20px;text-align:center;
   border:2px solid #fff;
 }
 
@@ -1239,7 +1239,7 @@ body.form-abierto .lead-card .field .sel-list{
    pastilla nacia abierta. */
 .floater-txt{
   max-width:0;overflow:hidden;
-  font-size:14px;font-weight:600;white-space:nowrap;
+  font-size:14px;font-weight:500;white-space:nowrap;
   transition:max-width .3s var(--ease);
 }
 .floater-txt > span{display:block;padding-right:var(--aire)}
@@ -1280,13 +1280,13 @@ body.form-abierto .lead-card .field .sel-list{
 /* El logo trae la flecha en rojo: sobre el panel rojo desaparecia */
 .lead-estado-logo svg *{fill:currentColor}
 .lead-estado-t{
-  font-family:'Barlow',sans-serif;font-weight:700;
+  font-family:'Barlow',sans-serif;font-weight:600;
   font-size:clamp(19px,2.2vw,23px);line-height:1.2;
 }
 .lead-estado-p{font-size:15px;line-height:1.5;color:rgba(255,255,255,.88)}
 .lead-estado-btn{
   margin-top:16px;padding:11px 22px;border:0;border-radius:999px;cursor:pointer;
-  background:#fff;color:var(--red);font-size:15px;font-weight:700;
+  background:#fff;color:var(--red);font-size:15px;font-weight:600;
 }
 .lead-estado-btn[hidden]{display:none}
 /* Aro que gira mientras se espera respuesta. Con "reducir movimiento"
@@ -1317,7 +1317,7 @@ body.form-abierto .lead-card .field .sel-list{
 @keyframes waEntra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .wa-op{
   display:flex;align-items:center;gap:9px;
-  padding:13px 0;font-size:14px;font-weight:600;color:#fff;
+  padding:13px 0;font-size:14px;font-weight:500;color:#fff;
   transition:opacity .18s var(--ease),transform .18s var(--ease);
 }
 .wa-op + .wa-op{border-top:1.5px dashed rgba(255,255,255,.55)}
@@ -1333,7 +1333,7 @@ body.form-abierto .lead-card .field .sel-list{
    (y los nombres propios) en mayuscula. En versalitas todo el titulo
    gritaba igual y el acento rojo perdia peso. */
 .section-title{
-  font-size:clamp(34px,4.6vw,52px);font-weight:800;letter-spacing:.01em;
+  font-size:clamp(34px,4.6vw,52px);font-weight:700;letter-spacing:.01em;
 }
 /* El acento de los titulos va en el rojo vivo de marca: son titulares
    de 34 a 52px en negrita -texto grande-, y ahi el minimo exigido es
@@ -1390,6 +1390,11 @@ body.form-abierto .lead-card .field .sel-list{
   .rotula > span{transition:none}
 }
 .section-sub{margin-top:14px;font-size:16px;color:var(--body)}
+/* En movil el subtitulo, centrado, entra un poco mas que las tarjetas y
+   reparte sus lineas: llenaba el ancho y dejaba una palabra suelta. */
+@media (max-width:600px){
+  .section-head .section-sub,.sedes-sub{max-width:310px;margin-inline:auto;text-wrap:balance}
+}
 .section-cta{text-align:center;margin-top:48px}
 
 /* Reveal on scroll */
@@ -1429,7 +1434,7 @@ body.form-abierto .lead-card .field .sel-list{
   display:flex;align-items:center;gap:9px;justify-content:center;
   margin-bottom:16px;font-size:14px;color:var(--muted);
 }
-.crumb a{color:var(--red);font-weight:600}
+.crumb a{color:var(--red);font-weight:500}
 .crumb a:hover{text-decoration:underline}
 .crumb span:last-child{color:var(--body)}
 
@@ -1494,7 +1499,7 @@ body.form-abierto .lead-card .field .sel-list{
   -webkit-backdrop-filter:var(--vidrio-blur);backdrop-filter:var(--vidrio-blur);
   border:1px solid var(--vidrio-filete);
   border-radius:999px;padding:8px 16px;
-  font-size:15px;font-weight:600;line-height:1.25;
+  font-size:15px;font-weight:500;line-height:1.25;
   box-shadow:0 6px 18px rgba(0,0,0,.18);
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
@@ -1530,8 +1535,8 @@ body.form-abierto .lead-card .field .sel-list{
 .hub--amarillo{color:#272423}
 /* Tinta y no blanco: el blanco sobre el amarillo de marca no llega ni a
    2:1. La irradiacion hace ver la tinta mas fina que el blanco sobre
-   rojo o azul, asi que el titulo sube un paso (800) para que pese igual. */
-.hub--amarillo .hub-title{font-weight:800}
+   rojo o azul, asi que el titulo sube un paso (700) para que pese igual. */
+.hub--amarillo .hub-title{font-weight:700}
 .hub--amarillo::after{
   background:linear-gradient(to top,rgba(251,221,110,.9) 0,rgba(251,221,110,.55) 26%,rgba(251,221,110,.1) 52%,transparent 70%);
 }
@@ -1591,7 +1596,7 @@ body.form-abierto .lead-card .field .sel-list{
 /* En tipo oracion, como los titulos de seccion, y a 700: en mayusculas
    y a 800 el rotulo gritaba mas que la foto. */
 .hub-title{
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:.98;
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;line-height:.98;
   font-size:clamp(28px,2.9vw,36px);letter-spacing:.01em;
 }
 
@@ -1641,7 +1646,7 @@ body.form-abierto .lead-card .field .sel-list{
   display:inline-block;vertical-align:middle;margin-left:6px;
   padding:2px 7px;border-radius:999px;
   background:var(--red);color:#fff;
-  font-size:10px;font-weight:700;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;
+  font-size:10px;font-weight:600;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;
 }
 /* Etiqueta sobre la foto de la tarjeta de carrera */
 .cc-media{position:relative}
@@ -1649,14 +1654,14 @@ body.form-abierto .lead-card .field .sel-list{
   position:absolute;top:12px;left:12px;z-index:2;
   padding:5px 11px;border-radius:999px;
   background:var(--red);color:#fff;
-  font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
   box-shadow:0 6px 14px rgba(255,14,73,.3);
 }
 
 /* ---------- Chips ---------- */
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-bottom:44px}
 .chip{
-  font-size:14px;font-weight:600;padding:11px 20px;border-radius:999px;
+  font-size:14px;font-weight:500;padding:11px 20px;border-radius:999px;
   border:1.5px solid var(--line);color:var(--body);background:#fff;
   transition:all .22s var(--ease);
 }
@@ -1866,7 +1871,7 @@ body.form-abierto .lead-card .field .sel-list{
 .pil-ico{flex:none;width:30px;height:30px;color:#fff;opacity:.7;transition:opacity .3s var(--ease)}
 .pil-svg{width:100%;height:100%;display:block}
 .pil-title{
-  font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;
   font-size:clamp(17px,1.5vw,21px);line-height:1.05;letter-spacing:.01em;
   color:var(--blanco-2);transition:color .3s var(--ease);
 }
@@ -1876,7 +1881,7 @@ body.form-abierto .lead-card .field .sel-list{
   max-height:0;opacity:0;overflow:hidden;
   transition:max-height .45s var(--ease),opacity .35s var(--ease);
 }
-.pil-txt strong{color:#fff;font-weight:700}
+.pil-txt strong{color:#fff;font-weight:600}
 .pil-tab.is-activa .pil-ico{opacity:1}
 .pil-tab.is-activa .pil-title{color:#fff}
 .pil-tab.is-activa .pil-txt{max-height:9em;opacity:1}
@@ -2008,7 +2013,7 @@ body.form-abierto .lead-card .field .sel-list{
 }
 .pil-ficha-n{
   position:absolute;bottom:clamp(12px,1.4vw,24px);right:clamp(24px,2.6vw,40px);
-  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
   font-size:clamp(56px,6vw,96px);line-height:.82;
   color:rgba(255,255,255,.26);
 }
@@ -2026,7 +2031,7 @@ body.form-abierto .lead-card .field .sel-list{
 }
 .pil-ficha .pil-svg{width:25px;height:25px;display:block}
 .pil-ficha-t{
-  font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;
   font-size:clamp(24px,2.8vw,36px);line-height:1.02;letter-spacing:.01em;
   margin:0 0 10px;
   /* Explicito: h1-h4 llevan la tinta oscura del cuerpo y le ganaban al
@@ -2034,7 +2039,7 @@ body.form-abierto .lead-card .field .sel-list{
   color:#fff;
 }
 .pil-ficha-p{font-size:16px;line-height:1.6;color:var(--blanco-2);margin:0;max-width:52ch}
-.pil-ficha-p strong{color:#fff;font-weight:700}
+.pil-ficha-p strong{color:#fff;font-weight:600}
 
 @media (max-width:700px){
   .pil-ficha{min-height:calc(100svh - var(--header-h) - 34px);padding:22px 20px}
@@ -2065,7 +2070,7 @@ body.form-abierto .lead-card .field .sel-list{
    rayita roja, como la de los titulos; se quito a peticion junto con
    la de los titulos, en todas las paginas. */
 .pil-num{
-  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
   font-size:clamp(34px,3.5vw,48px);line-height:1;letter-spacing:.01em;color:var(--indigo);
   white-space:nowrap;
 }
@@ -2121,16 +2126,17 @@ body:not(.form-abierto):not(.form-cerrando) .lead-card--seccion :is(.lead-title,
 /* ---- Los campos, en los dos estados ---- */
 .lead-card--seccion .lead-form{grid-template-columns:1fr 1fr;gap:14px 20px}
 /* Modalidad: dos pildoras, la elegida rellena. Mas bajas y con menos
-   peso que el boton de enviar: a la misma altura competian con el. */
+   peso que el boton de enviar: a la misma altura competian con el.
+   Arrancan donde los campos: son el primer dato del formulario. */
 .lead-card--seccion .mod-switch{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:0;margin-bottom:10px;
+  display:flex;flex-wrap:wrap;justify-content:flex-start;gap:12px;padding:0;margin-bottom:10px;
   border-radius:0;background:none;box-shadow:none;
 }
 .lead-card--seccion .mod-switch::before{display:none}
 .lead-card--seccion .mod-opt{
   min-width:180px;padding:10px 22px;border-radius:999px;gap:9px;
   border:1.5px solid var(--red-600);color:var(--red-700);
-  font-size:15px;font-weight:600;
+  font-size:15px;font-weight:500;
   transition:background .2s var(--ease),color .2s var(--ease);
 }
 .lead-card--seccion .mod-opt:hover{background:rgba(224,0,64,.08);color:var(--red-700)}
@@ -2177,7 +2183,7 @@ body:not(.form-abierto):not(.form-cerrando) .lead-card--seccion :is(.lead-title,
    los campos (60). A 66 parecia de otra familia. */
 .lead-card--seccion .submit-btn{
   justify-content:center;min-width:280px;height:56px;
-  margin-top:20px;padding:0 26px 0 34px;gap:16px;font-size:17px;font-weight:700;
+  margin-top:20px;padding:0 26px 0 34px;gap:16px;font-size:17px;font-weight:600;
   box-shadow:0 8px 20px rgba(224,0,64,.24);
 }
 /* Con el envio en marcha el panel rojo cubre la caja, aqui sin relleno */
@@ -2362,7 +2368,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   -webkit-backdrop-filter:var(--vidrio-blur);backdrop-filter:var(--vidrio-blur);
   border:1px solid var(--vidrio-filete);
   color:var(--carbon);
-  font-size:16px;font-weight:600;line-height:1.25;
+  font-size:16px;font-weight:500;line-height:1.25;
   box-shadow:0 6px 18px rgba(0,0,0,.18);
 }
 /* Sin desenfoque no hay vidrio que valga: se cierra el blanco */
@@ -2375,7 +2381,8 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
    explicarlo con una guia. En rejilla todo esta a la vista: el video a
    lo ancho y los laboratorios de dos en dos. */
 @media (max-width:900px){
-  .pq-caja{overflow:visible;scroll-snap-type:none}
+  /* El mismo margen que el resto de secciones */
+  .pq-caja{--pq-lado:var(--gut);overflow:visible;scroll-snap-type:none}
   .pq-carril{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:auto}
   .pq-video{grid-column:1 / -1;width:auto;min-height:0;aspect-ratio:16/9}
   .pq-lab{width:auto}
@@ -2472,6 +2479,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
        vertical, con la portada recortada al centro. */
     @media (max-width:900px){
       .porque.is-carril .pq-panel{padding-top:40px}
+      .porque.is-carril .pq-guia{left:var(--gut)}
       .porque.is-carril .pq-pin{
         --pq-alto:min(calc((100svh - var(--header-h) - 42px) * .95), 620px);
       }
@@ -2531,11 +2539,11 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 .sedes-head{text-align:center;max-width:760px;margin:0 auto 34px}
 .sedes-title{display:inline-flex;flex-direction:column;color:var(--ink)}
 .sedes-title .sm{font-weight:700;font-size:clamp(24px,2.6vw,36px);letter-spacing:.02em}
-.sedes-title .lg{font-weight:900;font-size:clamp(38px,5vw,62px);letter-spacing:.005em;margin-top:-.06em;color:var(--red)}
+.sedes-title .lg{font-weight:700;font-size:clamp(38px,5vw,62px);letter-spacing:.005em;margin-top:-.06em;color:var(--red)}
 /* En Sedes el rotulador va solo en la linea grande, la roja. */
 .sedes-title .lg .rotula-b{letter-spacing:0}
 .sedes-sub{margin-top:14px;color:var(--body);font-size:16px}
-.sedes-sub strong{font-weight:700;color:var(--ink)}
+.sedes-sub strong{font-weight:600;color:var(--ink)}
 
 /* Grid de cards de sede: mismo lenguaje que las cards de carrera */
 /* ---------- Selector de sede ---------- */
@@ -2548,7 +2556,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
    oculto: asi aparece solo en movil sin necesidad de otra regla. */
 .sede-select .sede-q{
   display:block;text-align:center;margin-bottom:12px;
-  font-size:16px;font-weight:600;color:var(--ink-2);
+  font-size:16px;font-weight:500;color:var(--ink-2);
 }
 .sede-select select{
   width:100%;height:52px;padding:0 46px 0 18px;
@@ -2607,7 +2615,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 .sede-caja.is-open .sel-list{opacity:1;visibility:visible;transform:none}
 /* Cabecera de zona dentro de la lista */
 .sel-group{
-  padding:10px 13px 5px;font-size:12px;font-weight:700;letter-spacing:.06em;
+  padding:10px 13px 5px;font-size:12px;font-weight:600;letter-spacing:.06em;
   text-transform:uppercase;color:var(--muted);
 }
 .sel-group:first-child{padding-top:4px}
@@ -2659,13 +2667,13 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   .sede-datos{background:rgba(8,9,14,.5)}
 }
 .sede-nombre{
-  font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;
   font-size:clamp(22px,2.2vw,27px);line-height:1.05;color:#fff;
 }
 .sede-dato{display:flex;align-items:flex-start;gap:11px;font-size:14px;line-height:1.5;color:var(--blanco-2)}
 .sede-dato-ico{display:block;width:17px;height:17px;flex:none;margin-top:3px;color:#fff;opacity:.8}
 .sede-dato-ico svg{width:100%;height:100%;display:block}
-.sede-dato b{display:block;font-weight:600;color:#fff;margin-bottom:3px}
+.sede-dato b{display:block;font-weight:500;color:#fff;margin-bottom:3px}
 .sede-hora{display:block}
 
 /* El iframe de Maps se inserta por JS al acercarse la seccion: son 12
@@ -2790,7 +2798,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 .exp-titulo{
   position:absolute;left:0;right:0;bottom:0;z-index:3;
   padding:44px 18px 18px;
-  font-size:16px;font-weight:600;line-height:1.35;color:#fff;
+  font-size:16px;font-weight:500;line-height:1.35;color:#fff;
   text-shadow:0 1px 3px rgba(0,0,0,.5);
   background:linear-gradient(to top,rgba(8,9,14,.9) 0,rgba(8,9,14,.55) 45%,transparent 100%);
   /* Como maximo tres lineas: los titulos largos no deben comerse el video */
@@ -2957,7 +2965,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   padding:clamp(32px,3.4vw,52px) clamp(18px,2vw,28px) clamp(32px,3.4vw,52px) 0;
 }
 .cierre-titulo{
-  font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;
   font-size:clamp(34px,4.6vw,62px);line-height:.98;letter-spacing:.005em;
   /* h2 hereda la tinta oscura del cuerpo: aqui va en blanco */
   color:#fff;
@@ -2969,7 +2977,8 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 .cierre-acciones{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
 
 @media (max-width:820px){
-  .cierre-caja{max-width:560px;margin-inline:auto;min-height:0}
+  /* La caja es tambien .shell: sin restar el margen iba de borde a borde */
+  .cierre-caja{width:calc(100% - 2 * var(--gut));max-width:560px;margin-inline:auto;min-height:0}
   .cierre-foto{
     background:url("../img/hero-01-movil.webp?v=4") center 32%/cover no-repeat;
   }
@@ -2980,8 +2989,9 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   .cierre-caja::after{
     background:linear-gradient(172deg,rgba(7,8,12,.86) 0%,rgba(7,8,12,.76) 55%,rgba(7,8,12,.66) 100%);
   }
-  .cierre-txt{max-width:none;padding:34px 24px 38px}
-  .cierre-sub{max-width:none}
+  /* 4px y no 24: la caja, por ser .shell, ya trae su propio relleno */
+  .cierre-txt{max-width:none;padding:34px 4px 38px}
+  .cierre-sub{max-width:none;text-wrap:balance}
 }
 .cierre-acciones .btn-ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
 
@@ -3019,7 +3029,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 }
 .tienda-txt{position:relative;max-width:560px}
 .tienda-titulo{
-  font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;
   font-size:clamp(34px,4.6vw,56px);line-height:.98;letter-spacing:.01em;color:#fff;
 }
 .tienda-titulo em{font-style:normal;color:var(--red)}
@@ -3082,7 +3092,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   min-width:20px;height:20px;padding:0 6px;border-radius:999px;
   display:grid;place-content:center;
   background:var(--red-600);color:#fff;font-family:'Barlow',sans-serif;
-  font-size:12px;font-weight:700;letter-spacing:0;
+  font-size:12px;font-weight:600;letter-spacing:0;
 }
 .filtros-lista{list-style:none;padding:0;margin:0;display:grid;gap:2px}
 .filtro{
@@ -3176,7 +3186,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   width:58px;height:58px;border-radius:50%;
   display:grid;place-content:center;
   background:var(--red);color:#fff;
-  font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
   box-shadow:0 8px 18px rgba(255,14,73,.34);
 }
 .curso-body{display:flex;flex-direction:column;flex:1;padding:12px 6px 0}
@@ -3199,7 +3209,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 /* Unico dato de la tarjeta: la duracion */
 .curso-dato{
   display:inline-flex;align-items:center;gap:7px;margin-top:10px;
-  font-size:13px;font-weight:600;color:var(--ink);
+  font-size:13px;font-weight:500;color:var(--ink);
 }
 .curso-dato svg{width:17px;height:17px;flex:none;color:var(--muted)}
 /* Pegadas abajo, para que todas las tarjetas de la fila las alineen */
@@ -3285,12 +3295,12 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   display:inline-flex;align-items:center;gap:8px;flex:none;
   padding:9px 16px 9px 12px;border-radius:14px;
   border:1.5px solid var(--gris-100);background:#fff;color:var(--body);
-  font-size:14px;font-weight:600;
+  font-size:14px;font-weight:500;
 }
 .tienda .chip .chip-ico{display:block;width:20px;height:20px;flex:none;color:var(--red)}
 .tienda .chip .chip-ico svg{width:100%;height:100%;display:block}
 .tienda .chip .chip-n{
-  font-size:12px;font-weight:700;color:var(--muted);
+  font-size:12px;font-weight:600;color:var(--muted);
   background:var(--gris-100);border-radius:999px;padding:1px 7px;
 }
 .tienda .chip:hover{border-color:var(--red);color:var(--red)}
@@ -3369,7 +3379,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 .carrito-n{
   position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;
   border-radius:999px;background:var(--red);color:#fff;
-  font-size:12px;font-weight:700;display:grid;place-content:center;
+  font-size:12px;font-weight:600;display:grid;place-content:center;
   box-shadow:0 0 0 2px #fff;
 }
 /* Por encima de la cabecera (100) y del menu desplegado (120): el panel
@@ -3392,7 +3402,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   display:flex;align-items:center;justify-content:space-between;gap:14px;
   padding:20px 22px;border-bottom:1px solid var(--gris-100);
 }
-.carrito-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:22px;text-transform:uppercase;color:var(--ink)}
+.carrito-t{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;color:var(--ink)}
 .carrito-x{width:38px;height:38px;border-radius:10px;display:grid;place-content:center;color:var(--ink);cursor:pointer}
 .carrito-x svg{width:20px;height:20px}
 .carrito-x:hover{background:var(--gris-100)}
@@ -3434,6 +3444,16 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   .curso-ver{padding:10px 12px;font-size:14px}
   .curso-add{width:42px;height:42px}
   .curso-nuevo{width:50px;height:50px;font-size:10px;top:-8px;right:-8px}
+}
+/* En los moviles mas estrechos "Ver curso" y el boton de anadir no cabian
+   juntos en media pantalla y la rejilla se salia por la derecha. Con las dos clases, para ganar a la
+   regla de 600px que va mas abajo en este archivo. */
+@media (max-width:400px){
+  .career-grid.tienda-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .curso-ver{min-width:0;padding-inline:6px}
+}
+@media (max-width:345px){
+  .career-grid.tienda-grid{grid-template-columns:minmax(0,1fr)}
 }
 
 /* ============================================================
@@ -3491,7 +3511,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 }
 .legal-tabla thead th:last-child{padding-right:0}
 .legal-tabla tbody th{
-  font-weight:700;color:var(--ink);vertical-align:top;
+  font-weight:600;color:var(--ink);vertical-align:top;
   padding:15px 16px 15px 0;width:22%;
 }
 .legal-tabla td{vertical-align:top;padding:15px 16px 15px 0;color:var(--body)}
@@ -3531,7 +3551,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   .legal-tabla td:last-child{padding-bottom:0}
   .legal-tabla td::before{
     content:attr(data-t);
-    display:block;font-size:12px;font-weight:700;letter-spacing:.06em;
+    display:block;font-size:12px;font-weight:600;letter-spacing:.06em;
     text-transform:uppercase;color:var(--muted);margin-bottom:2px;
   }
   .legal-plazo{white-space:normal}
@@ -3561,14 +3581,14 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 /* El rotulo, dentro de la hoja */
 .doc-ext{
   position:absolute;left:0;right:0;bottom:22%;
-  font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
   color:currentColor;
 }
 /* Un color por tipo de archivo, como en cualquier gestor */
 .doc-hoja--pdf{color:var(--red)}
 .doc-hoja--doc,.doc-hoja--docx{color:var(--indigo)}
 .doc-hoja--xls,.doc-hoja--xlsx{color:#1B9E5A}
-.doc-nombre{font-size:15px;font-weight:700;color:var(--ink);line-height:1.3}
+.doc-nombre{font-size:15px;font-weight:600;color:var(--ink);line-height:1.3}
 .doc-meta{font-size:12px;color:var(--muted);line-height:1.4}
 /* La flecha se ve siempre, apagada, y se enciende al pasar por encima.
    Solo con hover no existia en el movil, que es justo donde hace falta
@@ -3754,7 +3774,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   color:var(--red);margin-bottom:16px;
 }
 .nos-frase{
-  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
   font-size:clamp(34px,4.6vw,58px);line-height:1.04;letter-spacing:.005em;
   margin:0;
 }
@@ -3785,7 +3805,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 .val-tab:hover{background:rgba(18,19,26,.035)}
 .val-tab.is-activa{background:#fff;box-shadow:var(--papel-sombra);color:var(--ink)}
 .val-n{
-  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
   font-size:18px;color:var(--muted);transition:color .25s var(--ease);
 }
 .val-tab.is-activa .val-n{color:var(--red)}
@@ -3862,7 +3882,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   display:grid;place-content:center;overflow:hidden;
 }
 .eq-mono{
-  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
   font-size:46px;letter-spacing:.02em;color:var(--gris-400);
 }
 /* En reposo el retrato va desaturado y se pone en color al pasar por
@@ -3876,7 +3896,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 }
 .eq-card:hover .eq-foto img{filter:none;transform:scale(1.06)}
 .eq-txt{display:block;padding:18px 18px 20px}
-.eq-nombre{font-size:16px;font-weight:700;line-height:1.3;color:var(--ink);margin:0 0 6px}
+.eq-nombre{font-size:16px;font-weight:600;line-height:1.3;color:var(--ink);margin:0 0 6px}
 .eq-cargo{font-size:14px;line-height:1.45;color:var(--muted);margin:0}
 /* La cabeza del organigrama, a doble ancho y en horizontal */
 .eq-card--jefe{grid-column:span 2;flex-direction:row}
@@ -4010,7 +4030,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 }
 .reclamaciones:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.3)}
 .rec-txt{
-  font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;line-height:1.12;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;line-height:1.12;
   text-transform:uppercase;letter-spacing:.03em;text-align:center;color:#0B4EA2;
 }
 .rec-book{width:76px;height:auto;color:#1668C4}
@@ -4085,7 +4105,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 .promo-pestana > svg{opacity:.8}
 .promo-mini{width:44px;height:30px;border-radius:999px;object-fit:cover;flex:none}
 .promo-pt{display:flex;flex-direction:column;line-height:1.2;white-space:nowrap}
-.promo-pt b{font-size:13.5px;font-weight:700}
+.promo-pt b{font-size:13.5px;font-weight:600}
 .promo-pt span{font-size:12px;color:rgba(255,255,255,.7)}
 .promo-pt em{font-style:normal;color:#FF6B8E;font-weight:600}
 .promo.is-min{width:auto}
@@ -4162,7 +4182,9 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 }
 
 @media (max-width:820px){
-  :root{--gut:14px;--header-h:66px}
+  /* Margen lateral: 24px en un movil de 390 (20 en los de 320, 28 en
+     tableta). Con 14 los textos y las tarjetas rozaban el borde. */
+  :root{--gut:clamp(20px,6.2vw,28px);--header-h:66px}
 
   /* ---- Banner en móvil ----
      La foto deja de ser fondo de toda la sección y pasa a ser un bloque
@@ -4334,6 +4356,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   }
   .career-grid::-webkit-scrollbar,.news-grid::-webkit-scrollbar{display:none}
   .career-card,.news-card{flex:0 0 76%;scroll-snap-align:center}
+  .news-excerpt{font-size:14px}
   .career-card{aspect-ratio:auto;min-height:0}
   .news-card:hover,.career-card:hover{transform:none}
   /* El catalogo no entra en el carril. Lleva las dos clases -es una
@@ -4358,7 +4381,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   .footer-bar{padding-bottom:128px}
   .footer-bar nav{gap:18px;justify-content:center}
   .footer-mark{font-size:74px}
-  .floaters{right:14px;bottom:16px}
+  .floaters{right:16px;bottom:16px}
   .floater{width:46px;height:46px}
   .floater svg{width:23px;height:23px}
   /* En tactil no hay hover, asi que la etiqueta la abre el guion: se
@@ -4578,7 +4601,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   background:rgba(255,255,255,.85);
   -webkit-backdrop-filter:var(--vidrio-blur);backdrop-filter:var(--vidrio-blur);
   border:1px solid var(--vidrio-filete);
-  font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;
+  font-family:'Barlow',sans-serif;font-size:12px;font-weight:500;
   letter-spacing:.05em;text-transform:uppercase;
   padding:8px 16px;border-radius:999px;margin-bottom:14px;
 }
@@ -4586,7 +4609,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   .car-tag{background:rgba(255,255,255,.94)}
 }
 .car-hero-title{
-  font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;
   color:#fff;font-size:clamp(36px,5.2vw,64px);line-height:.98;letter-spacing:.01em;
   text-shadow:0 2px 14px rgba(0,0,0,.35);
 }
@@ -4598,7 +4621,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 .car-hero-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .car-hero-pills span{
   background:rgba(255,255,255,.14);border:2px solid #fff;border-radius:999px;
-  padding:7px 15px;font-size:14px;font-weight:600;color:#fff;
+  padding:7px 15px;font-size:14px;font-weight:500;color:#fff;
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
 }
 @media (max-width:560px){
@@ -4690,7 +4713,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 @keyframes chvPulso{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
 .car-hero-video:hover .chv-play{transform:scale(1.06);background:var(--red)}
 .chv-txt{display:flex;flex-direction:column;text-shadow:0 2px 10px rgba(0,0,0,.5)}
-.chv-txt small{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;opacity:.85}
+.chv-txt small{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;opacity:.85}
 .chv-txt b{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;line-height:1.05}
 @media (max-width:600px){
   .car-hero-video{margin-top:14px;gap:11px}
@@ -4789,7 +4812,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:14px;color:var(--muted);margin-bottom:26px}
 .crumb a{color:var(--body);font-weight:500;transition:color .2s var(--ease)}
 .crumb a:hover{color:var(--red)}
-.crumb .crumb-now{color:var(--ink);font-weight:600}
+.crumb .crumb-now{color:var(--ink);font-weight:500}
 .crumb .sep{color:var(--gris-300)}
 
 /* ---------- Entradilla de las paginas de oferta ----------
@@ -4815,7 +4838,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
    mas arriba tambien apunta aqui y, al llevar elemento ademas de clase,
    pesa mas que dos clases sueltas. Sin el, la pagina actual seguia
    saliendo gris. */
-.crumb--ruta span.crumb-now{color:var(--red);font-weight:600}
+.crumb--ruta span.crumb-now{color:var(--red);font-weight:500}
 .crumb-ico{width:16px;height:16px;flex:none;display:block}
 .crumb-ico svg{width:100%;height:100%;display:block}
 /* Titulo con raya roja debajo. Lo comparten la entradilla de las
@@ -4994,9 +5017,9 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 }
 .apr-d{font-size:14.5px;line-height:1.45;color:var(--ink-2)}
 .apr-meta{display:flex;flex-direction:column;gap:3px;margin-top:2px;font-size:13px;line-height:1.35}
-.apr-ciclo{font-weight:700;color:var(--apr);letter-spacing:.02em}
+.apr-ciclo{font-weight:600;color:var(--apr);letter-spacing:.02em}
 .apr-cert{color:var(--ink-2)}
-.apr-cert-k{font-weight:600;color:var(--muted)}
+.apr-cert-k{font-weight:500;color:var(--muted)}
 .apr-cert-k::after{content:':'}
 /* Movil: slider horizontal con imanes (scroll-snap), a peticion. Cada
    tarjeta ocupa el 80% del ancho y la siguiente asoma por la derecha:
@@ -5171,7 +5194,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   }
 }
 .car-grado p{font-size:16px;color:#fff;line-height:1.6}
-.car-grado strong{color:#fff;font-weight:700}
+.car-grado strong{color:#fff;font-weight:600}
 .car-grado ul{margin:10px 0 0;display:grid;gap:7px}
 .car-grado li{position:relative;padding-left:16px;font-size:16px;color:#fff;font-weight:500}
 /* Vinetas en el amarillo de marca: en rojo desaparecian sobre el rojo. */
@@ -5351,7 +5374,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 
 .why-cifra{
   display:block;margin-bottom:4px;
-  font-family:'Barlow Condensed',sans-serif;font-weight:900;
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;
   font-size:clamp(46px,5.4vw,60px);line-height:.95;letter-spacing:-.02em;
   /* Rojo y no amarillo: el panel ya no es indigo sino blanco, y sobre
      blanco el amarillo se queda en 1,5:1. El rojo da 3,9:1, de sobra
@@ -5359,7 +5382,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   color:var(--red);
 }
 /* El simbolo acompana, no manda. */
-.why-cifra i{font-style:normal;font-size:.52em;font-weight:800;letter-spacing:0}
+.why-cifra i{font-style:normal;font-size:.52em;font-weight:600;letter-spacing:0}
 
 .why-slide h3{
   font-family:'Barlow Condensed',sans-serif;font-weight:700;
@@ -5375,7 +5398,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 /* Cuantas fichas hay y en cual vas: el mazo lo insinua, el numero lo
    dice. */
 .why-cuenta{
-  font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--muted);
+  font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--muted);
   font-variant-numeric:tabular-nums;
 }
 /* Escritorio: las flechas salen del flujo para que la vineta quede
@@ -5491,7 +5514,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   -webkit-backdrop-filter:var(--vidrio-blur);backdrop-filter:var(--vidrio-blur);
   border:1px solid var(--vidrio-filete);
   color:var(--red-700);
-  font-size:15px;font-weight:600;line-height:1.25;
+  font-size:15px;font-weight:500;line-height:1.25;
   box-shadow:0 6px 18px rgba(0,0,0,.18);
 }
 /* Sin desenfoque no hay vidrio que valga: se cierra el blanco */
@@ -5648,11 +5671,11 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   clip-path:polygon(0 0,calc(100% - var(--pico)) 0,100% 50%,calc(100% - var(--pico)) 100%,0 100%,var(--pico) 50%);
 }
 .malla-linea b{
-  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
   font-size:26px;line-height:1;letter-spacing:.01em;
 }
 .malla-linea span{min-width:0;font-size:10px;font-weight:600;line-height:1.2;text-transform:uppercase;letter-spacing:.04em}
-.malla-linea strong{display:block;font-weight:800;font-size:13px;letter-spacing:.01em;white-space:nowrap}
+.malla-linea strong{display:block;font-weight:600;font-size:13px;letter-spacing:.01em;white-space:nowrap}
 /* El numero si lleva el color, para que cada tramo se reconozca */
 .malla-linea b{color:var(--tono)}
 .malla-linea--emp b{color:#A07A00}   /* el amarillo puro no se lee sobre su tinte */
@@ -5773,7 +5796,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 /* El rotulo vuelve a ser una etiqueta pequeña, como estaba, y en el
    rojo de marca; el hover tambien usa el primario. */
 .cert-n{
-  font-weight:700;text-transform:uppercase;
+  font-weight:600;text-transform:uppercase;
   /* Rojo oscuro: rotulo de 14px, con --red se quedaba en 3,9:1 sobre
      el blanco de la tarjeta. */
   font-size:14px;letter-spacing:.1em;color:var(--paso,var(--red-700));
@@ -5854,7 +5877,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   -webkit-backdrop-filter:var(--vidrio-blur);backdrop-filter:var(--vidrio-blur);
   border:1px solid var(--vidrio-filete);
   box-shadow:0 6px 18px rgba(0,0,0,.18);
-  font-size:14px;font-weight:600;
+  font-size:14px;font-weight:500;
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .car-video-pie{background:rgba(255,255,255,.94)}
@@ -5889,7 +5912,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(255,14,73,.35),0 6px 16px rgba(18,19,26,.14);
 }
 .egr-quien{display:flex;flex-direction:column;gap:2px;line-height:1.3}
-.egr-nombre{font-size:15px;font-weight:700;color:var(--ink)}
+.egr-nombre{font-size:15px;font-weight:600;color:var(--ink)}
 .egr-role{font-size:13px;color:var(--muted)}
 
 .egr-play{
@@ -6041,7 +6064,7 @@ body:has(.site-header:not(.is-hidden)) .car-subnav{top:calc(var(--header-h) + 18
 .car-subnav ul::-webkit-scrollbar{display:none}
 .car-subnav a{
   display:block;white-space:nowrap;padding:9px 16px;border-radius:999px;
-  font-size:14px;font-weight:600;color:var(--ink-2);
+  font-size:14px;font-weight:500;color:var(--ink-2);
   transition:background .2s var(--ease),color .2s var(--ease);
 }
 .car-subnav a:hover{color:var(--red)}
@@ -6059,7 +6082,7 @@ body:has(.site-header:not(.is-hidden)) .car-subnav{top:calc(var(--header-h) + 18
   padding:9px 12px;border-radius:10px;font-size:13.5px;line-height:1.35;color:var(--ink);
   background:color-mix(in srgb,var(--terciario) 22%,#fff);
 }
-.malla-cert b{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8A6D00}
+.malla-cert b{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8A6D00}
 .malla-cert--mod{background:color-mix(in srgb,var(--red) 9%,#fff)}
 .malla-cert--mod b{color:var(--red-700)}
 
@@ -6159,7 +6182,7 @@ body:has(.site-header:not(.is-hidden)) .car-subnav{top:calc(var(--header-h) + 18
 .emp-carril-botones button{min-height:44px;padding:10px 16px;border:1px solid var(--gris-300);border-radius:999px;background:var(--white);color:var(--ink-2);font:600 14px 'Barlow',sans-serif;cursor:pointer}
 .emp-carril-botones button:disabled{opacity:.4;cursor:default}
 .emp-carril-botones button:not(:disabled):hover{border-color:var(--red);color:var(--red)}
-.emp-carril-pos{font-size:14px;font-weight:600;color:var(--muted)}
+.emp-carril-pos{font-size:14px;font-weight:500;color:var(--muted)}
 
 /* Icono suelto de las tarjetas: trazo rojo, sin baldosa */
 .emp-ico{display:block;flex:none;width:44px;height:44px;color:var(--red)}
@@ -6200,7 +6223,7 @@ body:has(.site-header:not(.is-hidden)) .car-subnav{top:calc(var(--header-h) + 18
 .emp-perfil-d{font-size:16px;line-height:1.5;color:var(--body)}
 .emp-perfil-ir{
   display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px;
-  font-size:14px;font-weight:700;color:var(--ink-2);
+  font-size:14px;font-weight:600;color:var(--ink-2);
 }
 @media (hover:hover) and (pointer:fine){
   .emp-perfil:hover{transform:translateY(-4px);box-shadow:var(--papel-sombra-alta)}
@@ -6215,7 +6238,7 @@ body:has(.site-header:not(.is-hidden)) .car-subnav{top:calc(var(--header-h) + 18
   padding:30px;border-radius:var(--r-lg);background:var(--white);
   border:0;box-shadow:var(--papel-sombra);
 }
-.emp-serv-k{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo)}
+.emp-serv-k{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo)}
 .emp-serv .emp-ico{margin:8px 0 6px}
 .emp-serv-t{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;line-height:1.12;color:var(--ink)}
 .emp-serv-d{font-size:16px;line-height:1.6;color:var(--body);flex:1}
@@ -6237,7 +6260,7 @@ body:has(.site-header:not(.is-hidden)) .car-subnav{top:calc(var(--header-h) + 18
 /* Lo que aun no existe: se ve, pero no se puede pulsar */
 .emp-pendiente{
   margin-top:6px;display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;
-  font-size:14px;font-weight:600;color:var(--body);background:var(--white);
+  font-size:14px;font-weight:500;color:var(--body);background:var(--white);
   border:1px solid var(--line);
 }
 
@@ -6295,7 +6318,7 @@ body:has(.site-header:not(.is-hidden)) .car-subnav{top:calc(var(--header-h) + 18
 .emp-rueda-paso:focus-visible{box-shadow:0 0 0 2px var(--red);border-radius:var(--r-md)}
 /* Los servicios disponibles mantienen un enlace separado de la seleccion
    del paso: el teclado puede recorrer ambos sin activar una navegacion. */
-.emp-rueda-ir{display:flex;width:fit-content;align-items:center;gap:6px;margin-top:8px;font-size:14px;font-weight:700;color:var(--ink-2)}
+.emp-rueda-ir{display:flex;width:fit-content;align-items:center;gap:6px;margin-top:8px;font-size:14px;font-weight:600;color:var(--ink-2)}
 .emp-rueda-ir:hover{text-decoration:underline;text-underline-offset:4px}
 /* Flechas anterior/siguiente: solo en movil, donde se ve un paso a la vez */
 .emp-rueda-nav{display:none}
@@ -6364,7 +6387,7 @@ body:has(.site-header:not(.is-hidden)) .car-subnav{top:calc(var(--header-h) + 18
 .emp-emp-d{font-size:16px;line-height:1.55;color:var(--body);flex:1}
 .emp-emp-btn{
   display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:0;border:0;background:none;cursor:pointer;
-  font:inherit;font-size:15px;font-weight:700;color:var(--indigo);text-align:left;min-height:44px;
+  font:inherit;font-size:15px;font-weight:600;color:var(--indigo);text-align:left;min-height:44px;
 }
 /* Una accion principal y cuatro alternativas: se evita comprimir cinco
    columnas de texto y todas conservan su boton original. */
@@ -6386,14 +6409,14 @@ body:has(.site-header:not(.is-hidden)) .car-subnav{top:calc(var(--header-h) + 18
   background:var(--white);color:var(--ink);box-shadow:var(--papel-sombra);
 }
 .emp-cert .emp-ico{color:var(--red);margin-bottom:14px}
-.emp-cert-t{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,40px);line-height:1.02;text-transform:uppercase}
+.emp-cert-t{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(28px,3.2vw,40px);line-height:1.02;text-transform:uppercase}
 .emp-cert-t em{font-style:normal;color:var(--red)}
 .emp-cert-d{margin:12px 0 22px;font-size:16px;line-height:1.5;color:var(--body);max-width:46ch}
 .emp-cert-datos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
 .emp-cert-datos li{display:flex;gap:14px;align-items:flex-start}
 .emp-cert-datos li > span{width:24px;height:24px;flex:none;color:var(--red);margin-top:2px}
 .emp-cert-datos svg{width:100%;height:100%;display:block}
-.emp-cert-datos b{display:block;font-size:16px;font-weight:700}
+.emp-cert-datos b{display:block;font-size:16px;font-weight:600}
 .emp-cert-datos p{margin-top:6px;font-size:16px;line-height:1.45;color:var(--body)}
 
 /* ---------- Historias ---------- */
@@ -6411,11 +6434,11 @@ body:has(.site-header:not(.is-hidden)) .car-subnav{top:calc(var(--header-h) + 18
 .emp-historia figcaption span span{display:block;margin-top:3px;font-size:14px;color:var(--body)}
 .emp-avatar{
   width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;
-  background:var(--white);border:1px solid var(--line);color:var(--red-700);font-weight:700;font-size:15px;
+  background:var(--white);border:1px solid var(--line);color:var(--red-700);font-weight:600;font-size:15px;
 }
 .emp-ejemplo{
   position:absolute;top:16px;right:16px;padding:4px 10px;border-radius:999px;
-  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
   color:var(--ink-2);background:var(--white);border:1px solid var(--line);
 }
 
@@ -6437,7 +6460,7 @@ body:has(.site-header:not(.is-hidden)) .car-subnav{top:calc(var(--header-h) + 18
   background:#fff;border:1px solid rgba(var(--indigo-rgb),.18);
 }
 .emp-canales svg{width:100%;height:100%;display:block}
-.emp-canales b{display:block;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.emp-canales b{display:block;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .emp-canales a,.emp-canales p{font-size:16px;font-weight:600;color:var(--ink)}
 .emp-canales a:hover{color:var(--red)}
 .emp-canales li > div{min-width:0}
@@ -6474,11 +6497,11 @@ body:has(.site-header:not(.is-hidden)) .car-subnav{top:calc(var(--header-h) + 18
   background:var(--gris-100);color:var(--ink);cursor:pointer;
 }
 .emp-dlg-cerrar svg{width:100%;height:100%;display:block}
-.emp-dlg-k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red-700)}
-.emp-dlg-t{margin-top:6px;padding-right:40px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:clamp(26px,3vw,32px);line-height:1.05;text-transform:uppercase}
+.emp-dlg-k{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--red-700)}
+.emp-dlg-t{margin-top:6px;padding-right:40px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(26px,3vw,32px);line-height:1.05;text-transform:uppercase}
 .emp-dlg-d{margin-top:8px;font-size:16px;line-height:1.5;color:var(--body)}
 .emp-campos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
-.emp-campo{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.emp-campo{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500;color:var(--ink-2)}
 .emp-campo[hidden]{display:none}
 .emp-campo--ancho{grid-column:1/-1}
 .emp-campo input,.emp-campo select,.emp-campo textarea{
