@@ -154,7 +154,7 @@
   window.addEventListener('load', () => setTimeout(barrerFondos, 400));
 
   /* ============================================================
-     1. HEADER — fondo sólido al hacer scroll
+     1. HEADER — se aparta al bajar y vuelve al subir
      ============================================================ */
   let menuLateralAbierto = null;
 
@@ -162,17 +162,14 @@
 
   /* --- Paginas internas (carreras.html, cursos.html, idiomas.html) ---
      Los enlaces a secciones del home tienen que apuntar al index, y el
-     fondo de pagina es el claro.
-
-     El panel solido de la cabecera solo se fuerza donde la pagina abre
-     con una seccion clara: ahi el texto blanco seria invisible. Si abre
-     con banner -.hero o .car-hero- la cabecera va transparente sobre la
-     foto, como en el inicio, y el panel aparece al bajar. */
+     fondo de pagina es el claro. */
   const esInterna = !$('#inicio');
+  /* Sobre un banner la cabecera va sin fondo y en blanco, y la barra
+     clara (.is-stuck) aparece al bajar. Cursos abre sin banner: lleva la
+     clase puesta en el HTML y aqui no se toca. */
   const conBanner = !!$('.hero, .car-hero');
   if (esInterna) {
     document.body.classList.add('pagina-interna');
-    if (!conBanner) header.classList.add('is-stuck');
     // Reescribe los anclas cuyo destino no existe en esta pagina
     $$('a[href^="#"]').forEach((a) => {
       const id = a.getAttribute('href').slice(1);
@@ -185,11 +182,16 @@
      pantalla al contenido sin perder el acceso a la navegacion.
      Reglas: nunca se esconde en la cabecera de la pagina, ni con un
      desplegable o el menu lateral abiertos, ni si el gesto es un
-     temblor de trackpad de un par de pixeles. */
+     temblor de trackpad de un par de pixeles.
+     Para volver se pide una subida clara: con los mismos 6px que para
+     irse, un roce del dedo lo sacaba y tapaba el titulo que se leia. */
   const CABECERA_SEGURA = 260;   // por encima de esto siempre visible
-  const GESTO_MINIMO    = 6;     // px que hay que mover para contar
+  const BAJAR_MINIMO    = 6;     // px hacia abajo para apartarlo
+  const SUBIR_MINIMO    = 40;    // px hacia arriba para que vuelva
 
-  let ultimoY = window.scrollY;
+  /* Donde cambio el sentido por ultima vez: con el menu a la vista, el
+     punto mas alto alcanzado; con el menu apartado, el mas bajo. */
+  let giroY = window.scrollY;
 
   const hayAlgoAbierto = () => !!(
     $('.nav-item.is-open') ||
@@ -209,20 +211,27 @@
 
   function onScrollHeader() {
     const y = Math.max(0, window.scrollY);
-    if (!esInterna || conBanner) header.classList.toggle('is-stuck', y > 40);
-
-    const salto = y - ultimoY;
-    if (Math.abs(salto) < GESTO_MINIMO) return;
-    ultimoY = y;
+    if (conBanner) header.classList.toggle('is-stuck', y > 40);
 
     /* En el catalogo la cabecera no se aparta al bajar: ahi se usa a
        cada rato para cambiar de categoria. */
     if (document.body.classList.contains('pagina-catalogo') ||
         y < CABECERA_SEGURA || hayAlgoAbierto() || Date.now() < treguaHasta) {
       mostrarMenu();
+      giroY = y;
       return;
     }
-    header.classList.toggle('is-hidden', salto > 0);
+
+    if (header.classList.contains('is-hidden')) {
+      giroY = Math.max(giroY, y);
+      if (giroY - y < SUBIR_MINIMO) return;
+      mostrarMenu();
+    } else {
+      giroY = Math.min(giroY, y);
+      if (y - giroY < BAJAR_MINIMO) return;
+      header.classList.add('is-hidden');
+    }
+    giroY = y;
   }
 
   onScrollHeader();
@@ -437,6 +446,15 @@
   const mainNav = $('#mainNav');
   const menuNav = $('#menuNav');
 
+  /* Nombre del archivo que se esta viendo, para marcar donde estas.
+     Una ruta que acaba en / es el index. */
+  const pagActual = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+
+  /* Entrada de la barra a la que pertenece la pagina. Se compara por el
+     principio del nombre para que una ficha nueva (carrera-loquesea)
+     quede marcada sin tocar nada. */
+  const esActual = (m) => (m.paginas || []).some((p) => pagActual.indexOf(p) === 0);
+
   /* Agrupa carreras o cursos por su area, respetando el orden del array
      de areas. Las areas sin ningun item no se pintan. Mismo panel para
      los dos: solo cambian las listas de origen. */
@@ -461,7 +479,9 @@
   if (typeof MENU !== 'undefined') {
     if (mainNav) {
       mainNav.innerHTML = MENU.map((m, i) => {
-        if (!m.items && !m.auto) return `<a class="nav-link" href="${esc(m.url)}">${esc(m.label)}</a>`;
+        if (!m.items && !m.auto) {
+          return `<a class="nav-link${esActual(m) ? ' is-actual' : ''}" href="${esc(m.url)}"${esActual(m) ? ' aria-current="page"' : ''}>${esc(m.label)}</a>`;
+        }
 
         // Un solo grupo (Idiomas) -> panel compacto bajo su boton, no el
         // panel ancho centrado sobre la pildora.
@@ -480,7 +500,7 @@
 
         return `
           <div class="nav-item${m.auto && !compacto ? ' has-mega' : ''}">
-            <button class="nav-link nav-toggle" type="button"
+            <button class="nav-link nav-toggle${esActual(m) ? ' is-actual' : ''}" type="button"${esActual(m) ? ' aria-current="true"' : ''}
                     aria-expanded="false" aria-controls="drop-${i}">
               ${esc(m.label)}<span class="caret" aria-hidden="true">${ico('caret')}</span>
             </button>
@@ -537,10 +557,6 @@
      ============================================================
      Se arma desde MENU_PANEL para que las cinco paginas muestren
      exactamente lo mismo sin repetir el marcado en cada HTML. */
-
-  /* Nombre del archivo que se esta viendo, para marcar donde estas.
-     Una ruta que acaba en / es el index. */
-  const pagActual = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
 
   if (menuNav && typeof MENU_PANEL !== 'undefined') {
     /* Areas de carrera, para llegar a lo que se busca sin pasar por el

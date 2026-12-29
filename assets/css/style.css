@@ -272,8 +272,8 @@ p{margin:0}
 
 /* ---------- Header (barra flotante tipo píldora) ---------- */
 .site-header{
-  position:fixed;inset:26px 0 auto 0;z-index:100;
-  transition:inset .3s var(--ease),transform .34s var(--ease),opacity .28s var(--ease);
+  position:fixed;inset:14px 0 auto 0;z-index:100;
+  transition:transform .34s var(--ease),opacity .28s var(--ease);
   will-change:transform;
 }
 /* Se aparta hacia arriba al bajar. El 100% no basta: hay que subir
@@ -282,25 +282,30 @@ p{margin:0}
   transform:translateY(calc(-100% - 40px));
   opacity:0;pointer-events:none;
 }
-.site-header.is-stuck{inset:10px 0 auto 0}
 /* 1400 y no 1288: con cinco entradas (Admision) la pildora de 1240px
    quedaba apretada. Es una barra flotante, no tiene que cuadrar con la
    columna del contenido. */
 .header-shell{width:100%;max-width:1400px;margin-inline:auto;padding-inline:var(--gut)}
 
-/* Sobre el banner no hay panel: ni borde, ni fondo, ni desenfoque.
-   Lo que sostiene el texto es el degradado del borde superior de la
-   foto (.hero-veil). El panel sólido vuelve al hacer scroll. */
+/* Al bajar, y siempre en Cursos, que no abre con banner: barra de vidrio
+   claro. Sobre el banner va sin fondo y en blanco (mas abajo, :not
+   .is-stuck), pero con las mismas medidas: solo cambia el color.
+   Claro y no negro: casi toda la web es blanca o rosada y la barra negra
+   pesaba mas que los titulos. Al 92% y no menos: sobre una foto oscura
+   el vidrio se agrisa y el rojo del enlace activo se quedaba corto.
+   Alto: 60px en escritorio y 54 en movil. Lo marcan los 44px de la
+   hamburguesa mas el relleno, asi que el boton no debe pasar de ahi. */
 .nav-pill{
   position:relative;
   display:flex;align-items:center;gap:clamp(12px,1.8vw,28px);
-  padding:11px 12px 11px 10px;border-radius:999px;
-  border:1.5px solid transparent;
-  background:transparent;
+  padding:7px 10px 7px 24px;border-radius:999px;
+  border:1px solid rgba(15,17,26,.08);
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);
+  box-shadow:0 10px 28px rgba(7,8,12,.12);
   transition:background .3s var(--ease),border-color .3s var(--ease),
-             padding .3s var(--ease),backdrop-filter .3s var(--ease);
+             backdrop-filter .3s var(--ease),box-shadow .3s var(--ease);
 }
-.main-nav a,.nav-link{text-shadow:0 1px 6px rgba(0,0,0,.45)}
 /* Aire propio delante de Empleabilidad y del icono del menu: el gap de
    la pastilla lo reparten todos los elementos por igual y la separacion
    contra el boton se quedaba en el minimo.
@@ -313,21 +318,45 @@ p{margin:0}
   .btn-empleo{margin-left:clamp(14px,1.5vw,24px)}
   .burger{margin-left:8px}
 }
-/* Al salir del banner sí hay barra: ahí no hay foto que respetar */
-.site-header.is-stuck .nav-pill{
-  background:rgba(14,15,20,.92);
-  border-color:rgba(255,255,255,.16);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  /* El relleno holgado va mas abajo, con su condicion de ancho. */
-  padding:8px 12px 8px 26px;
+.site-header .brand,
+.site-header .burger{color:var(--ink)}
+.site-header .burger:hover{background:rgba(15,17,26,.07)}
+/* --red-700 y no --red: a 16px sobre el vidrio el rojo de marca da 3,2:1
+   y este 5,3:1. La raya de debajo si va en el rojo de marca. */
+.site-header .nav-link:hover,
+.site-header .nav-link.is-actual,
+.site-header .nav-item:hover .nav-link,
+.site-header .nav-item.is-open .nav-link{color:var(--red-700)}
+/* Boton en rojo: en blanco se perdia sobre el vidrio */
+.site-header .btn-empleo{
+  background:var(--red-600);color:#fff;font-size:15px;padding:9px 20px;
 }
-.site-header.is-stuck .nav-link{text-shadow:none}
-/* Con el panel pintado se nota mucho mas lo justo que va el contenido
-   contra el borde, asi que la barra se ensancha un poco. Tiene que ir
-   despues de la regla de arriba: misma especificidad, y alli el relleno
-   estrecho ganaba por estar mas abajo en la hoja. */
+.site-header .btn-empleo .lottie{color:#fff;width:22px;height:22px}
+.site-header .btn-empleo:hover{background:var(--red-700)}
+
+/* Sobre el banner: ni borde, ni fondo, ni desenfoque, y todo en blanco.
+   Lo que sostiene el texto es su sombra y la franja oscura del borde
+   superior de la foto (.hero-veil). main.js pone .is-stuck al bajar. */
+.site-header:not(.is-stuck) .nav-pill{
+  background:transparent;border-color:transparent;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.site-header:not(.is-stuck) .brand,
+.site-header:not(.is-stuck) .burger,
+.site-header:not(.is-stuck) .nav-link{color:#fff}
+.site-header:not(.is-stuck) .nav-link{text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.site-header:not(.is-stuck) .burger:hover{background:rgba(255,255,255,.14)}
+/* El rojo oscuro de la barra clara se pierde en la foto: aqui el de marca.
+   La pagina actual se queda en blanco y la senala la raya. */
+.site-header:not(.is-stuck) .nav-link:hover,
+.site-header:not(.is-stuck) .nav-item:hover .nav-link,
+.site-header:not(.is-stuck) .nav-item.is-open .nav-link{color:var(--red)}
+.site-header:not(.is-stuck) .btn-empleo{background:#fff;color:var(--ink)}
+.site-header:not(.is-stuck) .btn-empleo .lottie{color:var(--red)}
+.site-header:not(.is-stuck) .btn-empleo:hover{background:#FFF3F6}
+
 @media (min-width:1181px){
-  .site-header.is-stuck .nav-pill{padding:10px 18px 10px 28px}
+  .nav-pill{padding:7px 14px 7px 28px}
 }
 
 /* Logo real (SVG del diseño): las letras toman currentColor,
@@ -365,14 +394,12 @@ p{margin:0}
 @media (min-width:1181px) and (max-width:1299px){
   .main-nav{gap:10px}
   .brand-logo[data-ico="logo-respaldo"]{width:206px;height:30px}
-  .site-header .btn-empleo{padding:12px 18px;font-size:15px;margin-left:12px}
-  /* La barra pintada (al bajar, y siempre en las paginas internas como
-     Cursos) lleva mas relleno lateral: aqui se recorta para que quepa. */
-  .site-header.is-stuck .nav-pill{padding:8px 10px 8px 18px}
+  .site-header .btn-empleo{padding:9px 16px;margin-left:12px}
+  .nav-pill{padding:7px 10px 7px 18px}
 }
 .nav-link{
   display:inline-flex;align-items:center;gap:6px;
-  font-family:inherit;font-size:16px;font-weight:500;color:#fff;
+  font-family:inherit;font-size:16px;font-weight:500;color:var(--ink-2);
   position:relative;padding:5px 0;white-space:nowrap;cursor:pointer;
   transition:color .2s var(--ease);
 }
@@ -382,6 +409,8 @@ p{margin:0}
 }
 .nav-link:hover{color:var(--red)}
 .nav-link:hover::after{width:100%}
+/* La pagina en la que estas (la marca main.js con MENU[].paginas) */
+.nav-link.is-actual::after{width:100%}
 .nav-link .caret{width:15px;height:15px;flex:none;transition:transform .25s var(--ease)}
 
 /* ---- Dropdown ---- */
@@ -481,7 +510,8 @@ p{margin:0}
   display:inline-flex;align-items:center;gap:11px;flex:none;
   background:#fff;color:var(--ink);font-weight:500;font-size:16px;
   padding:13px 26px;border-radius:999px;white-space:nowrap;
-  transition:background .22s var(--ease),transform .22s var(--ease),box-shadow .22s var(--ease);
+  transition:background .22s var(--ease),transform .22s var(--ease),box-shadow .22s var(--ease),
+             color .22s var(--ease),padding .3s var(--ease);
 }
 /* Icono animado: hereda el color del botón */
 .lottie{display:block;flex:none;line-height:0}
@@ -3231,53 +3261,11 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 .curso-add:hover{background:var(--red-soft)}
 .curso-add.is-puesto{background:var(--red);border-color:var(--red);color:#fff}
 
-/* ---- Cabecera del catalogo ----
-   En su sitio de siempre, pero en vidrio claro y con todo en rojo: el
-   panel negro pesaba demasiado al lado de la foto. Es la misma tanto
-   arriba como al bajar, porque aqui la cabecera no se aparta. */
-/* ---- Cabecera del catalogo ----
-   En su sitio de siempre, pero en vidrio claro y con todo en rojo: el
-   panel negro pesaba demasiado al lado de la foto. Es la misma tanto
-   arriba como al bajar, porque aqui la cabecera no se aparta. */
-/* ---- Cabecera del catalogo ----
-   En su sitio de siempre, pero en vidrio claro y con todo en rojo: el
-   panel negro pesaba demasiado al lado de la foto. Es la misma tanto
-   arriba como al bajar, porque aqui la cabecera no se aparta. */
-/* ---- Cabecera del catalogo ----
-   En su sitio de siempre, pero en vidrio claro y con todo en rojo: el
-   panel negro pesaba demasiado al lado de la foto. Es la misma tanto
-   arriba como al bajar, porque aqui la cabecera no se aparta. */
-.pagina-catalogo .site-header .nav-pill,
-.pagina-catalogo .site-header.is-stuck .nav-pill{
-  background:rgba(255,255,255,.82);
-  border-color:rgba(255,255,255,.7);
-  backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);
-  box-shadow:0 12px 30px rgba(7,8,12,.12);
-}
-.pagina-catalogo .nav-pill .nav-link,
-.pagina-catalogo .nav-pill .main-nav a{color:var(--red);text-shadow:none}
-.pagina-catalogo .nav-pill .nav-link:hover,
-.pagina-catalogo .nav-pill .main-nav a:hover{color:var(--red)}
-.pagina-catalogo .nav-pill .caret{color:var(--red)}
-.pagina-catalogo .brand{color:var(--red)}
-/* Hamburguesa: la caja en rojo y las rayas en blanco. Con las dos en
-   rojo se perdian sobre el propio boton. */
-.pagina-catalogo .burger{background:var(--red);color:#fff}
-.pagina-catalogo .burger:hover{background:var(--red)}
-/* El icono hereda currentColor; pintarle el fondo lo tapaba con un
-   cuadro blanco. */
-.pagina-catalogo .burger{color:#fff}
-/* El icono animado de Empleabilidad hereda currentColor: sobre el boton
-   rojo va en blanco. */
-.pagina-catalogo .btn-empleo .lottie{color:#fff}
-
-
-.pagina-catalogo .btn-empleo{background:var(--red);color:#fff;border-color:var(--red)}
-.pagina-catalogo .btn-empleo [data-ico]{color:#fff}
-/* La cabecera es clara y fija: el contenido que pasa por debajo tiene
-   que empezar mas abajo o se lee a traves del vidrio. */
+/* La cabecera del catalogo es la barra clara de todas; solo
+   cambia que aqui no se aparta al bajar (main.js). Como esta fija, el
+   contenido que pasa por debajo tiene que empezar mas abajo o se lee a
+   traves del vidrio. */
 .pagina-catalogo .tienda{padding-top:clamp(40px,5vw,72px)}
-.pagina-catalogo .btn-empleo:hover{background:var(--red);border-color:var(--red)}
 
 
 
@@ -3427,6 +3415,9 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   /* Sin proporcion fija: con el titulo en dos lineas, el texto y los
      dos botones apilados, el contenido no cabia y se salia por arriba,
      por debajo de la cabecera. Ahora la caja crece con lo que lleva. */
+  /* Con las dos clases: .section reparte 40px en movil y el banner
+     empezaba debajo de la barra del menu. */
+  .section.tienda-top{padding-top:calc(var(--header-h) + 14px)}
   .tienda-hero{min-height:max(500px,min(540px,76vh));aspect-ratio:auto;padding:26px 18px 28px}
   .tienda-hero::before{
     background:linear-gradient(0deg,rgba(7,8,12,.9),rgba(7,8,12,.42) 54%,rgba(7,8,12,.18));
@@ -4270,14 +4261,13 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
     -webkit-text-stroke-width:2px;
   }
 
-  .site-header{inset:12px 0 auto 0}
+  .site-header{inset:10px 0 auto 0}
   /* 40 y 40: 80px justos entre bloque y bloque. Van iguales arriba y
      abajo -y las secciones con relleno propio tambien- para que la
      separacion sea la misma en toda la pagina; en escritorio si son
      distintas, porque alli el aire lo pide cada fondo. */
   .section{padding:40px 0}
   .pilares{padding:40px 0}
-  .nav-pill{padding:9px 9px 9px 20px}
   .brand-logo{width:92px;height:23px}
   /* En movil comparte fila con Empleabilidad y la hamburguesa y al logo
      le quedan ~108px: el aval de la Cientifica saldria de 4px, ilegible.
@@ -4306,7 +4296,19 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
     white-space:nowrap;flex:none;
   }
   .btn-empleo .lottie{width:20px;height:20px}
-  .nav-pill{padding-left:24px}
+  .nav-pill{padding:4px 5px 4px 20px}
+  .site-header .btn-empleo{padding:7px 13px;font-size:14px}
+  .site-header .btn-empleo .lottie{width:19px;height:19px}
+}
+/* Moviles estrechos: la hamburguesa se salia de la pildora 11px a 360 y
+   47 a 320. Se quita el icono del boton, que es adorno, y en los de 320
+   se aprietan ademas los huecos. */
+@media (max-width:379px){
+  .site-header .btn-empleo .lottie{display:none}
+}
+@media (max-width:345px){
+  .nav-pill{gap:8px;padding-left:14px}
+  .site-header .btn-empleo{padding-inline:10px;font-size:13px}
 }
 
 /* Objetivos táctiles: mínimo 44px en pantallas de dedo.
@@ -4587,6 +4589,11 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
 }
 @keyframes heroRespira{from{transform:scale(1)}to{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.car-hero-bg{animation:none}}
+/* Fotos con la cabeza muy arriba (casco, gorro de cocina): se ensena mas
+   de la parte alta para que la barra del menu no la tape. En movil no
+   cambia nada, alli la foto entra entera de alto. */
+.car-hero--ficha .car-hero-bg,
+.car-hero-bg--alta{background-position:center 18%}
 .car-hero-veil{
   position:absolute;inset:0;
   background:linear-gradient(90deg,rgba(8,9,14,.78) 0%,rgba(8,9,14,.42) 48%,rgba(8,9,14,.08) 82%),
@@ -6050,7 +6057,7 @@ body.form-a-la-vista .floater-form{opacity:0;visibility:hidden}
   position:sticky;top:12px;z-index:40;
   margin-top:22px;transition:top .3s var(--ease);
 }
-body:has(.site-header:not(.is-hidden)) .car-subnav{top:calc(var(--header-h) + 18px)}
+body:has(.site-header:not(.is-hidden)) .car-subnav{top:calc(var(--header-h) + 6px)}
 .car-cuerpo > .car-subnav > .shell{
   padding-right:calc(var(--gut) + var(--form-w) + var(--form-aire));
 }

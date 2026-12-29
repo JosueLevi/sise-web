@@ -160,7 +160,7 @@ marcador está al 93% del de la condensada).
 |---|---|---|
 | `--shell` | `1240px` | Ancho máximo del contenido |
 | `--gut` | `24px`; en ≤820px, `clamp(20px, 6.2vw, 28px)` (24 en un móvil de 390) | Margen lateral |
-| `--header-h` | `78px` (66px en móvil) | Alto de la cabecera flotante |
+| `--header-h` | `78px` (66px en móvil) | Hueco que se reserva a la cabecera flotante. Mide 60px (54 en móvil). Sobre el banner va sin fondo y en blanco; al bajar, vidrio claro al 92%, enlaces en `--ink-2`, la página actual en `--red-700` con raya, y vuelve tras subir 40px |
 | `--tienda-lado` | `clamp(16px,4vw,72px)` | Margen lateral del catálogo |
 | `--r-sm` · `--r-md` · `--r-lg` · `--r-xl` | 12 · 18 · 26 · 34px | Radios |
 | `--shadow-sm` · `-md` · `-lg` | ver tokens | Elevación general |

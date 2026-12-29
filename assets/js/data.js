@@ -846,9 +846,12 @@ const ADMISION_TIPOS = [
 ];
 
 const MENU = [
+  /* paginas: con que empieza el nombre de los archivos de cada entrada.
+     Sirve para marcarla en la barra cuando se esta en una de ellas. */
   {
     label: 'Carreras',
     url: '#carreras',
+    paginas: ['carrera'],
     /* Se arma solo a partir de CARRERAS y AREAS: al añadir una carrera
        arriba aparece aquí sin tocar nada más. */
     auto: 'carreras',
@@ -857,6 +860,7 @@ const MENU = [
   {
     label: 'Cursos y Especializaciones',
     url: '#',
+    paginas: ['curso'],
     auto: 'cursos',
     cta: { label: 'Ver toda la oferta', url: '#' }
   },
@@ -881,6 +885,7 @@ const MENU = [
        cuelga del propio boton y no el ancho centrado. */
     label: 'Idiomas',
     url: 'idiomas.html',
+    paginas: ['idioma'],
     auto: 'idiomas'
   },
   {
@@ -888,7 +893,7 @@ const MENU = [
     url: '#',
     auto: 'admision'
   },
-  { label: '¿Por qué SISE?', url: 'por-que-sise.html' }
+  { label: '¿Por qué SISE?', url: 'por-que-sise.html', paginas: ['por-que-sise'] }
 ];
 /* ============================================================
    10. CRM — envio del formulario de informes
