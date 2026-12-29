@@ -1961,24 +1961,20 @@ body.form-abierto .lead-card .field .sel-list{
    a 1 por ficha, porque depende de cuanto la ha tapado la siguiente y
    eso no se sabe sin medir. El CSS solo la traduce.
 
-   Alto corto a proposito -64vh, no una pantalla entera-. Justo encima
-   esta el panel de "Por que elegir SISE", que ya retiene al visitante;
-   con tres pantallas mas aqui, media pagina seria scroll dirigido. */
+   Alto corto a proposito, no una pantalla entera. Justo encima esta el
+   panel de "Por que elegir SISE", que ya retiene al visitante; a pantalla
+   completa el bloque pedia cuatro pantallas de scroll para tres frases. */
 /* El hueco entre fichas NO es decoracion: es el tiempo que cada una
    se queda sola en pantalla antes de que la siguiente empiece a
    taparla. Con 24px, la segunda se le echaba encima a la primera a los
-   24px de scroll y no daba tiempo ni a mirarla. Con 40vh cada ficha
-   tiene media pantalla de scroll para ella sola.
-   No se ve como hueco: cuando llega, la de arriba ya esta pegada. */
-.pil-stack{display:grid;gap:40vh}
+   24px de scroll y no daba tiempo ni a mirarla.
+   Tiene que ser mayor que lo que sobra de pantalla bajo la ficha pegada
+   (unos 190px a 900 de alto): si no, se ve la siguiente esperando. */
+.pil-stack{display:grid;gap:max(220px,27vh)}
 .pil-ficha{
   position:sticky;
   top:calc(var(--header-h) + 22px);
-  /* Que llene la pantalla por debajo de su punto de pegado: lo que
-     sobraba abajo dejaba ver la ficha siguiente esperando, y eso
-     rompia el efecto. El tope de 820 es para pantallas muy altas,
-     donde una ficha de 1.100px seria absurda. */
-  min-height:clamp(420px,calc(100svh - var(--header-h) - 46px),820px);
+  min-height:clamp(420px,68svh,660px);
   display:flex;align-items:flex-end;
   padding:clamp(26px,3vw,44px);
   border-radius:clamp(18px,2vw,28px);
@@ -2023,35 +2019,28 @@ body.form-abierto .lead-card .field .sel-list{
 .pil-ficha:nth-child(3) .pil-ficha-foto{transform-origin:50% 70%}
 @keyframes pilZoom{from{scale:1}to{scale:1.16}}
 @media (prefers-reduced-motion:reduce){.pil-ficha-foto{animation:none}}
-/* Velo solo por abajo, donde vive el texto. Arriba no hay nada: ahi
-   la foto se ve limpia. */
-/* Velo mas suave: a .92 en el pie y hasta el 66% del alto oscurecia
-   media foto. Ahora arranca en .80, se apaga antes (58%) y la curva baja
-   mas deprisa; el texto sigue por encima del minimo de contraste
-   (medido en las tres fotos, con el acercamiento en su punto maximo). */
+/* Velo solo por abajo, donde vive el texto; arriba la foto se ve limpia.
+   En pixeles y no en porcentaje: el bloque de texto mide casi lo mismo en
+   todas las pantallas, y el alto de la ficha no. Contraste medido en las
+   tres fotos con el acercamiento en su punto maximo. */
 .pil-ficha::after{
   content:'';position:absolute;inset:0;z-index:-1;
   background:linear-gradient(to top,
-    rgba(7,8,12,.80) 0%,rgba(7,8,12,.62) 20%,rgba(7,8,12,.26) 40%,transparent 58%);
+    rgba(7,8,12,.86) 0,rgba(7,8,12,.74) 130px,rgba(7,8,12,.5) 220px,rgba(7,8,12,.16) 310px,transparent 390px);
 }
 /* El texto va abajo, que es justo por donde empieza a taparlo la
    ficha siguiente. Se apaga deprisa -desaparecido en el primer
    cuarto del recorrido- para que se desvanezca en vez de verse
    cortado por la mitad, y para que nunca haya dos titulos legibles. */
-.pil-ficha-txt,.pil-ficha-n{
+.pil-ficha-txt{
   opacity:clamp(0,calc(1 - var(--p,0) * 4),1);
 }
-.pil-ficha-n{
-  position:absolute;bottom:clamp(12px,1.4vw,24px);right:clamp(24px,2.6vw,40px);
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;
-  font-size:clamp(56px,6vw,96px);line-height:.82;
-  color:rgba(255,255,255,.26);
-}
-.pil-ficha-txt{position:relative;max-width:60ch}
+.pil-ficha-txt{position:relative;max-width:640px}
 .pil-ficha .pil-ico{
   display:grid;place-content:center;
   width:50px;height:50px;border-radius:999px;
-  background:var(--vidrio-claro);color:var(--red);
+  /* Casi opaco: con el vidrio normal, sobre el velo, salia gris */
+  background:rgba(255,255,255,.92);color:var(--red);
   -webkit-backdrop-filter:var(--vidrio-blur);backdrop-filter:var(--vidrio-blur);
   border:1px solid var(--vidrio-filete);
   margin-bottom:16px;
@@ -2061,26 +2050,48 @@ body.form-abierto .lead-card .field .sel-list{
 }
 .pil-ficha .pil-svg{width:25px;height:25px;display:block}
 .pil-ficha-t{
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;
-  font-size:clamp(24px,2.8vw,36px);line-height:1.02;letter-spacing:.01em;
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;
+  font-size:clamp(28px,3.1vw,44px);line-height:1.06;text-wrap:balance;
   margin:0 0 10px;
   /* Explicito: h1-h4 llevan la tinta oscura del cuerpo y le ganaban al
      blanco que hereda la ficha. */
   color:#fff;
 }
 .pil-ficha-p{font-size:16px;line-height:1.6;color:var(--blanco-2);margin:0;max-width:52ch}
-.pil-ficha-p strong{color:#fff;font-weight:600}
+/* Enlace discreto: letra con una raya, no un boton. El de accion ya es el
+   flotante, que en este tramo siempre esta a la vista. 44px de alto para
+   el dedo. */
+.pil-ficha-a{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:8px 0 -10px;
+  color:#fff;font-size:16px;font-weight:500;
+  text-decoration:underline;text-decoration-color:rgba(255,255,255,.5);
+  text-decoration-thickness:1.5px;text-underline-offset:6px;
+  transition:text-decoration-color .2s var(--ease);
+}
+.pil-ficha-a:hover{text-decoration-color:#fff}
+.pil-ficha-a:hover .ico-arrow{transform:translate(3px,-3px)}
+.pil-ficha-a:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:6px}
 
 @media (max-width:700px){
-  .pil-ficha{min-height:calc(100svh - var(--header-h) - 34px);padding:22px 20px}
-  .pil-ficha-n{font-size:40px}
+  /* Acaba por encima de los botones flotantes, que ocupan los ultimos
+     120px de la pantalla: a pantalla casi completa tapaban el texto. */
+  .pil-ficha{min-height:clamp(400px,calc(100svh - 234px),640px);padding:22px 20px}
+  .pil-ficha-a{font-size:15px}
+  /* El campus es muy apaisado: a todo el alto de la ficha solo entraba un
+     trozo de un edificio. Aqui la foto ocupa la parte de arriba y se funde
+     con el fondo oscuro, y se reconoce el conjunto. */
+  .pil-ficha--campus .pil-ficha-foto{
+    bottom:36%;background-position:56% 0;
+    -webkit-mask-image:linear-gradient(#000 66%,transparent);
+    mask-image:linear-gradient(#000 66%,transparent);
+  }
   .pil-ficha .pil-ico{width:44px;height:44px;margin-bottom:12px}
   .pil-ficha .pil-svg{width:22px;height:22px}
 }
 /* Sin movimiento: ni se pegan ni se encogen, una debajo de otra */
 @media (prefers-reduced-motion:reduce){
   .pil-ficha{position:static;translate:none;scale:none}
-  .pil-ficha-txt,.pil-ficha-n{opacity:1}
+  .pil-ficha-txt{opacity:1}
 }
 
 /* ---------- Tira de cifras ----------
